@@ -31,7 +31,6 @@ jobs:
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '${{ env.FLUTTER_VERSION }}'
           channel: 'stable'
           cache: true
 
@@ -52,7 +51,7 @@ jobs:
         run: flutter pub get
 
       - name: Analyze code
-        run: flutter analyze --no-fatal-warnings || true
+        run: flutter analyze --no-fatal-warnings
 
       - name: Run tests
         run: flutter test
