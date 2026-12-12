@@ -19,8 +19,10 @@ class StockfishPlugin(private val context: com.example.openeval.MainActivity) {
     private var isConfigured = false
     private var currentElo = 1500
     private var currentDepth = 25
+    private var storedAppDir = ""
 
     fun initialize(appDir: String, callback: (String) -> Unit) {
+        storedAppDir = appDir
         executor.execute {
             try {
                 copyStockfishBinary(appDir)
@@ -165,12 +167,12 @@ class StockfishPlugin(private val context: com.example.openeval.MainActivity) {
     }
 
     private fun startStockfish() {
-        val sfPath = File("${context.getExternalFilesDir(null)}/stockfish")
+        val sfPath = File("$storedAppDir/stockfish")
         if (!sfPath.exists() || sfPath.length() == 0L) {
-            throw Exception("Stockfish binary not found or empty")
+            throw Exception("Stockfish binary not found or empty at $storedAppDir/stockfish")
         }
         val processBuilder = ProcessBuilder(sfPath.absolutePath)
-        processBuilder.directory(context.getExternalFilesDir(null))
+        processBuilder.directory(File(storedAppDir))
         processBuilder.redirectErrorStream(true)
         stockfishProcess = processBuilder.start()
         reader = BufferedReader(InputStreamReader(stockfishProcess?.inputStream!!))
