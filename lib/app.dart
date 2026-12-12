@@ -12,6 +12,8 @@ import 'package:openeval/features/bot_play/controllers/bot_controller.dart';
 import 'package:openeval/features/local_multiplayer/screens/local_mp_screen.dart';
 import 'package:openeval/features/settings/controllers/settings_controller.dart';
 import 'package:openeval/features/settings/screens/settings_screen.dart';
+import 'package:openeval/features/png_analysis/controllers/png_analysis_controller.dart';
+import 'package:openeval/features/png_analysis/screens/png_analysis_screen.dart';
 
 class App extends StatelessWidget {
   const App({super.key});
@@ -26,6 +28,7 @@ class App extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => GameImporterController()),
         ChangeNotifierProvider(create: (_) => AnalysisController()),
         ChangeNotifierProvider(create: (_) => BotController()),
+        ChangeNotifierProvider(create: (_) => PngAnalysisController()),
       ],
       child: MaterialApp(
         title: 'OpenEval',
@@ -39,6 +42,7 @@ class App extends StatelessWidget {
           '/bot': (context) => const BotPlayScreen(),
           '/local_mp': (context) => const LocalMultiplayerScreen(),
           '/settings': (context) => const SettingsScreen(),
+          '/png_analysis': (context) => const PngAnalysisScreen(),
         },
       ),
     );
@@ -72,6 +76,12 @@ class MainScreen extends StatelessWidget {
             onTap: () => Navigator.pushNamed(context, '/importer'),
           ),
           _buildMenuCard(
+            icon: Icons.image,
+            title: 'PNG Analysis',
+            subtitle: 'Offline Board OCR',
+            onTap: () => Navigator.pushNamed(context, '/png_analysis'),
+          ),
+          _buildMenuCard(
             icon: Icons.assessment,
             title: 'Analyze',
             subtitle: 'Deep analysis engine',
@@ -94,12 +104,6 @@ class MainScreen extends StatelessWidget {
             title: 'Settings',
             subtitle: 'Themes & preferences',
             onTap: () => Navigator.pushNamed(context, '/settings'),
-          ),
-          _buildMenuCard(
-            icon: Icons.library_books,
-            title: 'Game Library',
-            subtitle: 'Saved games',
-            onTap: () {},
           ),
         ],
       ),

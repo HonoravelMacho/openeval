@@ -13,24 +13,31 @@ class BotPlayScreen extends StatelessWidget {
       body: Builder(
         builder: (context) {
           final controller = context.watch<BotController>();
-          return Column(
-            children: [
-              const SizedBox(height: 24),
-              const EloSlider(elo: 1500, onEloChanged: _noop),
-              const SizedBox(height: 24),
-              Text(controller.status),
-              const SizedBox(height: 16),
-              ElevatedButton.icon(
-                onPressed: () => controller.startGame(),
-                icon: const Icon(Icons.play_arrow),
-                label: const Text('Start Match'),
-              ),
-            ],
+          return Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Column(
+              children: [
+                const SizedBox(height: 24),
+                EloSlider(
+                  elo: controller.elo,
+                  onEloChanged: (val) => controller.setElo(val),
+                ),
+                const SizedBox(height: 24),
+                Text(
+                  controller.status,
+                  style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w500),
+                ),
+                const SizedBox(height: 16),
+                ElevatedButton.icon(
+                  onPressed: () => controller.startGame(),
+                  icon: const Icon(Icons.play_arrow),
+                  label: const Text('Start Match'),
+                ),
+              ],
+            ),
           );
         },
       ),
     );
   }
-
-  static void _noop(int value) {}
 }
