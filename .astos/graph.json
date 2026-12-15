@@ -479,7 +479,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 5,
    "size": 14.0
   },
@@ -982,7 +982,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 3,
    "size": 11.2
   },
@@ -3357,9 +3357,8 @@
   ]
  },
  "changed": [
-  "AGENTS.md",
-  "lib/features/bot_play/controllers/bot_controller.dart",
-  "lib/features/bot_play/screens/bot_play_screen.dart"
+  ".github/workflows/build-apk.yml",
+  "AGENTS.md"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -8381,8 +8380,8 @@
   "files": 59,
   "edges": 63,
   "call_edges": 54,
-  "files_reused": 57,
-  "git_changed": 3,
+  "files_reused": 59,
+  "git_changed": 2,
   "langs": [
    "dart",
    "java",
@@ -8391,9 +8390,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.17,
+  "generated_in_s": 0.07,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T21:43:40+00:00"
+  "scanned_at": "2026-12-15T21:46:37+00:00"
  }
 }
