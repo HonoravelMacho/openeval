@@ -395,65 +395,93 @@
     "package:flutter/foundation.dart",
     "package:openeval/data/services/stockfish_service.dart",
     "package:openeval/engine/stockfish/stockfish_engine.dart",
-    "package:openeval/engine/stockfish/stockfish_config.dart"
+    "package:openeval/engine/stockfish/stockfish_config.dart",
+    "dart:math"
    ],
-   "externals": [],
-   "symbols": 9,
+   "externals": [
+    "dart:math"
+   ],
+   "symbols": 14,
    "defs": [
     {
      "n": "BotController",
      "k": "class",
-     "l": 5
+     "l": 6
     },
     {
      "n": "_initBoard",
      "k": "func",
-     "l": 51
+     "l": 56
     },
     {
      "n": "setElo",
      "k": "func",
-     "l": 73
+     "l": 78
+    },
+    {
+     "n": "setPlayAsWhite",
+     "k": "func",
+     "l": 83
     },
     {
      "n": "startGame",
      "k": "func",
-     "l": 78
+     "l": 88
     },
     {
      "n": "makeMove",
      "k": "func",
-     "l": 88
+     "l": 108
+    },
+    {
+     "n": "_makeBotMove",
+     "k": "func",
+     "l": 135
+    },
+    {
+     "n": "_isValidMove",
+     "k": "func",
+     "l": 164
     },
     {
      "n": "_applyUciMove",
      "k": "func",
-     "l": 118
+     "l": 218
+    },
+    {
+     "n": "_isKingCaptured",
+     "k": "func",
+     "l": 236
+    },
+    {
+     "n": "_endGame",
+     "k": "func",
+     "l": 248
     },
     {
      "n": "stopGame",
      "k": "func",
-     "l": 141
+     "l": 275
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 149
+     "l": 283
     },
     {
      "n": "StockfishEngine",
      "k": "func",
-     "l": 18
+     "l": 21
     }
    ],
    "caps": [],
-   "loc": 154,
+   "loc": 288,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 5,
-   "size": 12.75
+   "size": 14.0
   },
   {
    "id": "lib.features.game_importer.controllers.game_importer_controller",
@@ -896,7 +924,7 @@
     "../../../widgets/chess_board_widget.dart"
    ],
    "externals": [],
-   "symbols": 6,
+   "symbols": 10,
    "defs": [
     {
      "n": "BotPlayScreen",
@@ -914,29 +942,49 @@
      "l": 12
     },
     {
-     "n": "Padding",
+     "n": "SingleChildScrollView",
      "k": "func",
-     "l": 18
+     "l": 19
     },
     {
      "n": "SizedBox",
      "k": "func",
-     "l": 27
+     "l": 30
+    },
+    {
+     "n": "Expanded",
+     "k": "func",
+     "l": 42
     },
     {
      "n": "SizedBox",
      "k": "func",
-     "l": 59
+     "l": 52
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 129
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 161
+    },
+    {
+     "n": "_statCol",
+     "k": "func",
+     "l": 184
     }
    ],
    "caps": [],
-   "loc": 82,
+   "loc": 195,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 3,
-   "size": 10.2
+   "size": 11.2
   },
   {
    "id": "lib.features.game_importer.screens.game_importer_screen",
@@ -2161,7 +2209,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 0,
    "size": 6.0
   },
@@ -3111,49 +3159,49 @@
    "lib.features.bot_play.controllers.bot_controller",
    "lib.engine.uci.uci_command",
    "toString",
-   47
+   51
   ],
   [
    "lib.features.bot_play.controllers.bot_controller",
    "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
    "configure",
-   85
+   96
   ],
   [
    "lib.features.bot_play.controllers.bot_controller",
    "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
    "setPosition",
-   101
+   141
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.features.bot_play.controllers.bot_controller",
    "setElo",
-   25
+   28
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.features.bot_play.controllers.bot_controller",
+   "setPlayAsWhite",
+   39
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.features.bot_play.controllers.bot_controller",
    "startGame",
-   34
+   56
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.features.bot_play.controllers.bot_controller",
    "stopGame",
-   52
+   154
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.widgets.chess_board_widget",
    "ChessBoardWidget",
-   62
-  ],
-  [
-   "lib.features.bot_play.widgets.elo_slider",
-   "lib.features.bot_play.screens.bot_play_screen",
-   "Padding",
-   13
+   164
   ],
   [
    "lib.features.game_importer.controllers.game_importer_controller",
@@ -3181,27 +3229,21 @@
   ],
   [
    "lib.features.game_importer.screens.game_importer_screen",
-   "lib.features.game_importer.widgets.url_input_widget",
-   "UrlInputWidget",
-   29
+   "lib.features.bot_play.screens.bot_play_screen",
+   "SingleChildScrollView",
+   14
   ],
   [
    "lib.features.game_importer.screens.game_importer_screen",
-   "lib.features.bot_play.screens.bot_play_screen",
-   "Padding",
-   62
+   "lib.features.game_importer.widgets.url_input_widget",
+   "UrlInputWidget",
+   29
   ],
   [
    "lib.features.local_multiplayer.controllers.local_mp_controller",
    "lib.engine.uci.uci_command",
    "toString",
    49
-  ],
-  [
-   "lib.features.png_analysis.screens.png_analysis_screen",
-   "lib.features.bot_play.screens.bot_play_screen",
-   "Padding",
-   13
   ],
   [
    "lib.features.png_analysis.screens.png_analysis_screen",
@@ -3232,12 +3274,6 @@
    "lib.engine.uci.uci_command",
    "toString",
    69
-  ],
-  [
-   "lib.widgets.elo_slider",
-   "lib.features.bot_play.screens.bot_play_screen",
-   "Padding",
-   13
   ],
   [
    "test.widget_test",
@@ -3322,7 +3358,8 @@
  },
  "changed": [
   "AGENTS.md",
-  "android/settings.gradle.kts"
+  "lib/features/bot_play/controllers/bot_controller.dart",
+  "lib/features/bot_play/screens/bot_play_screen.dart"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -6135,8 +6172,8 @@
    }
   },
   "lib/features/bot_play/controllers/bot_controller.dart": {
-   "m": 1797353162,
-   "s": 4115,
+   "m": 1797370961,
+   "s": 8046,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.controllers.bot_controller",
@@ -6148,153 +6185,221 @@
      "package:openeval/engine/stockfish/stockfish_engine.dart",
      "package:openeval/engine/stockfish/stockfish_config.dart"
     ],
-    "externals": [],
+    "externals": [
+     "dart:math"
+    ],
     "defs": [
      {
       "n": "BotController",
       "k": "class",
-      "l": 5
+      "l": 6
      },
      {
       "n": "_initBoard",
       "k": "func",
-      "l": 51
+      "l": 56
      },
      {
       "n": "setElo",
       "k": "func",
-      "l": 73
+      "l": 78
+     },
+     {
+      "n": "setPlayAsWhite",
+      "k": "func",
+      "l": 83
      },
      {
       "n": "startGame",
       "k": "func",
-      "l": 78
+      "l": 88
      },
      {
       "n": "makeMove",
       "k": "func",
-      "l": 88
+      "l": 108
+     },
+     {
+      "n": "_makeBotMove",
+      "k": "func",
+      "l": 135
+     },
+     {
+      "n": "_isValidMove",
+      "k": "func",
+      "l": 164
      },
      {
       "n": "_applyUciMove",
       "k": "func",
-      "l": 118
+      "l": 218
+     },
+     {
+      "n": "_isKingCaptured",
+      "k": "func",
+      "l": 236
+     },
+     {
+      "n": "_endGame",
+      "k": "func",
+      "l": 248
      },
      {
       "n": "stopGame",
       "k": "func",
-      "l": 141
+      "l": 275
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 149
+      "l": 283
      },
      {
       "n": "StockfishEngine",
       "k": "func",
-      "l": 18
+      "l": 21
      }
     ],
     "calls": [
      [
       "StringBuffer",
-      31
+      35
      ],
      [
       "write",
-      38
+      42
      ],
      [
       "add",
-      47
+      51
      ],
      [
       "toString",
-      47
+      51
      ],
      [
       "join",
-      49
-     ],
-     [
-      "generate",
-      53
-     ],
-     [
-      "filled",
-      53
-     ],
-     [
-      "split",
       54
      ],
      [
+      "generate",
+      58
+     ],
+     [
+      "filled",
+      58
+     ],
+     [
+      "split",
+      59
+     ],
+     [
       "tryParse",
-      62
+      67
      ],
      [
       "parse",
-      63
+      68
      ],
      [
       "notifyListeners",
-      76
+      81
      ],
      [
       "clear",
-      82
-     ],
-     [
-      "turn",
-      83
+      92
      ],
      [
       "initialize",
-      84
+      95
      ],
      [
       "configure",
-      85
+      96
+     ],
+     [
+      "turn",
+      99
+     ],
+     [
+      "ended",
+      127
      ],
      [
       "setPosition",
-      101
+      141
      ],
      [
       "getBestMove",
-      102
+      142
      ],
      [
       "substring",
-      105
+      145
      ],
      [
       "codeUnitAt",
-      121
+      167
+     ],
+     [
+      "toUpperCase",
+      177
+     ],
+     [
+      "toLowerCase",
+      182
+     ],
+     [
+      "abs",
+      185
+     ],
+     [
+      "Random",
+      254
+     ],
+     [
+      "nextDouble",
+      255
+     ],
+     [
+      "nextInt",
+      257
+     ],
+     [
+      "clamp",
+      257
+     ],
+     [
+      "toStringAsFixed",
+      267
      ]
     ],
     "tops": [
      "BotController",
      "StockfishEngine",
      "_applyUciMove",
+     "_endGame",
      "_initBoard",
+     "_isKingCaptured",
+     "_isValidMove",
+     "_makeBotMove",
      "dispose",
      "makeMove",
      "setElo",
+     "setPlayAsWhite",
      "startGame",
      "stopGame"
     ],
     "caps": [],
-    "loc": 154,
+    "loc": 288,
     "todos": [],
     "entry": false,
     "pkg": ""
    }
   },
   "lib/features/bot_play/screens/bot_play_screen.dart": {
-   "m": 1797344891,
-   "s": 2922,
+   "m": 1797370977,
+   "s": 8805,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.screens.bot_play_screen",
@@ -6325,19 +6430,39 @@
       "l": 12
      },
      {
-      "n": "Padding",
+      "n": "SingleChildScrollView",
       "k": "func",
-      "l": 18
+      "l": 19
      },
      {
       "n": "SizedBox",
       "k": "func",
-      "l": 27
+      "l": 30
+     },
+     {
+      "n": "Expanded",
+      "k": "func",
+      "l": 42
      },
      {
       "n": "SizedBox",
       "k": "func",
-      "l": 59
+      "l": 52
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 129
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 161
+     },
+     {
+      "n": "_statCol",
+      "k": "func",
+      "l": 184
      }
     ],
     "calls": [
@@ -6355,78 +6480,108 @@
      ],
      [
       "all",
-      19
-     ],
-     [
-      "Column",
       20
      ],
      [
-      "EloSlider",
-      23
-     ],
-     [
-      "setElo",
-      25
+      "Column",
+      21
      ],
      [
       "TextStyle",
-      30
+      24
      ],
      [
-      "icon",
-      33
+      "EloSlider",
+      26
      ],
      [
-      "startGame",
-      34
-     ],
-     [
-      "Icon",
-      35
+      "setElo",
+      28
      ],
      [
       "Row",
-      47
+      32
      ],
      [
-      "Bot",
-      50
+      "White",
+      36
      ],
      [
-      "stopGame",
-      52
+      "setPlayAsWhite",
+      39
      ],
      [
-      "styleFrom",
+      "icon",
       55
      ],
      [
-      "Expanded",
+      "startGame",
+      56
+     ],
+     [
+      "Icon",
+      57
+     ],
+     [
+      "styleFrom",
+      59
+     ],
+     [
+      "symmetric",
       60
      ],
      [
+      "Card",
+      83
+     ],
+     [
+      "RoundedRectangleBorder",
+      85
+     ],
+     [
+      "circular",
+      85
+     ],
+     [
+      "Padding",
+      86
+     ],
+     [
+      "Divider",
+      91
+     ],
+     [
+      "Bot",
+      152
+     ],
+     [
+      "stopGame",
+      154
+     ],
+     [
       "Center",
-      61
+      163
      ],
      [
       "ChessBoardWidget",
-      62
+      164
      ],
      [
       "makeMove",
-      64
+      167
      ]
     ],
     "tops": [
      "BotPlayScreen",
-     "Padding",
+     "Expanded",
      "Scaffold",
+     "SingleChildScrollView",
      "SizedBox",
+     "_statCol",
      "build"
     ],
     "caps": [],
-    "loc": 82,
+    "loc": 195,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -8225,9 +8380,9 @@
   "root": "/home/tiagorabelo/openeval",
   "files": 59,
   "edges": 63,
-  "call_edges": 56,
-  "files_reused": 58,
-  "git_changed": 2,
+  "call_edges": 54,
+  "files_reused": 57,
+  "git_changed": 3,
   "langs": [
    "dart",
    "java",
@@ -8236,9 +8391,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.08,
+  "generated_in_s": 0.17,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T18:20:14+00:00"
+  "scanned_at": "2026-12-15T21:43:40+00:00"
  }
 }
