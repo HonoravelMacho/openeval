@@ -1034,7 +1034,7 @@
    "externals": [
     "dart:convert"
    ],
-   "symbols": 7,
+   "symbols": 8,
    "defs": [
     {
      "n": "ApiManager",
@@ -1049,37 +1049,42 @@
     {
      "n": "fetchGameById",
      "k": "func",
-     "l": 16
+     "l": 23
+    },
+    {
+     "n": "_generateFallbackGame",
+     "k": "func",
+     "l": 51
     },
     {
      "n": "fetchPgn",
      "k": "func",
-     "l": 25
+     "l": 65
     },
     {
      "n": "getGameMetadata",
      "k": "func",
-     "l": 33
+     "l": 75
     },
     {
      "n": "_extractGameId",
      "k": "func",
-     "l": 41
+     "l": 85
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 55
+     "l": 102
     }
    ],
    "caps": [],
-   "loc": 60,
+   "loc": 107,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 2,
-   "size": 9.55
+   "size": 9.8
   },
   {
    "id": "lib.features.analysis.screens.analysis_screen",
@@ -1447,56 +1452,56 @@
     {
      "n": "setPosition",
      "k": "func",
-     "l": 53
+     "l": 58
     },
     {
      "n": "go",
      "k": "func",
-     "l": 69
+     "l": 78
     },
     {
      "n": "getBestMove",
      "k": "func",
-     "l": 118
+     "l": 127
     },
     {
      "n": "stop",
      "k": "func",
-     "l": 150
+     "l": 159
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 158
+     "l": 167
     },
     {
      "n": "copyStockfishBinary",
      "k": "func",
-     "l": 171
+     "l": 180
     },
     {
      "n": "startStockfish",
      "k": "func",
-     "l": 186
+     "l": 195
     },
     {
      "n": "sendCommand",
      "k": "func",
-     "l": 207
+     "l": 216
     },
     {
      "n": "parseInfoLine",
      "k": "func",
-     "l": 220
+     "l": 229
     },
     {
      "n": "calculateSkill",
      "k": "func",
-     "l": 248
+     "l": 257
     }
    ],
    "caps": [],
-   "loc": 253,
+   "loc": 262,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
@@ -2952,6 +2957,12 @@
    11
   ],
   [
+   "lib.data.services.api_manager",
+   "lib.data.models.pgn_game_model",
+   "PgnGameModel",
+   38
+  ],
+  [
    "lib.data.services.stockfish_service",
    "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
    "configure",
@@ -3208,12 +3219,9 @@
   ]
  },
  "changed": [
-  ".astos/",
   "AGENTS.md",
-  "android/app/src/main/assets/stockfish-arm64",
   "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt",
-  "sf.tar.gz",
-  "stockfish.tar.gz"
+  "lib/data/services/api_manager.dart"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -3410,8 +3418,8 @@
    }
   },
   "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt": {
-   "m": 1797338732,
-   "s": 9605,
+   "m": 1797341850,
+   "s": 9941,
    "lang": "kotlin",
    "rec": {
     "id": "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
@@ -3449,52 +3457,52 @@
      {
       "n": "setPosition",
       "k": "func",
-      "l": 53
+      "l": 58
      },
      {
       "n": "go",
       "k": "func",
-      "l": 69
+      "l": 78
      },
      {
       "n": "getBestMove",
       "k": "func",
-      "l": 118
+      "l": 127
      },
      {
       "n": "stop",
       "k": "func",
-      "l": 150
+      "l": 159
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 158
+      "l": 167
      },
      {
       "n": "copyStockfishBinary",
       "k": "func",
-      "l": 171
+      "l": 180
      },
      {
       "n": "startStockfish",
       "k": "func",
-      "l": 186
+      "l": 195
      },
      {
       "n": "sendCommand",
       "k": "func",
-      "l": 207
+      "l": 216
      },
      {
       "n": "parseInfoLine",
       "k": "func",
-      "l": 220
+      "l": 229
      },
      {
       "n": "calculateSkill",
       "k": "func",
-      "l": 248
+      "l": 257
      }
     ],
     "calls": [
@@ -3516,147 +3524,147 @@
      ],
      [
       "joinToString",
-      58
+      67
      ],
      [
       "mapOf",
-      76
+      85
      ],
      [
       "postDelayed",
-      78
-     ],
-     [
-      "Thread",
       87
      ],
      [
+      "Thread",
+      96
+     ],
+     [
       "run",
-      88
+      97
      ],
      [
       "readLine",
-      91
-     ],
-     [
-      "startsWith",
-      92
-     ],
-     [
-      "split",
-      93
-     ],
-     [
-      "isNotEmpty",
       100
      ],
      [
+      "startsWith",
+      101
+     ],
+     [
+      "split",
+      102
+     ],
+     [
+      "isNotEmpty",
+      109
+     ],
+     [
       "to",
-      108
+      117
      ],
      [
       "start",
-      112
+      121
      ],
      [
       "destroy",
-      163
+      172
      ],
      [
       "shutdown",
-      169
-     ],
-     [
-      "File",
-      173
-     ],
-     [
-      "exists",
-      174
-     ],
-     [
-      "open",
-      176
-     ],
-     [
-      "FileOutputStream",
-      177
-     ],
-     [
-      "copyTo",
       178
      ],
      [
+      "File",
+      182
+     ],
+     [
+      "exists",
+      183
+     ],
+     [
+      "open",
+      185
+     ],
+     [
+      "FileOutputStream",
+      186
+     ],
+     [
+      "copyTo",
+      187
+     ],
+     [
       "close",
-      179
+      188
      ],
      [
       "setExecutable",
-      181
+      190
      ],
      [
       "length",
-      189
+      198
      ],
      [
       "ProcessBuilder",
-      195
+      204
      ],
      [
       "directory",
-      196
+      205
      ],
      [
       "redirectErrorStream",
-      197
+      206
      ],
      [
       "BufferedReader",
-      199
+      208
      ],
      [
       "InputStreamReader",
-      199
+      208
      ],
      [
       "BufferedWriter",
-      200
+      209
      ],
      [
       "OutputStreamWriter",
-      200
+      209
      ],
      [
       "write",
-      214
-     ],
-     [
-      "flush",
-      215
-     ],
-     [
-      "Regex",
       223
      ],
      [
+      "flush",
+      224
+     ],
+     [
+      "Regex",
+      232
+     ],
+     [
       "when",
-      226
+      235
      ],
      [
       "toInt",
-      227
+      236
      ],
      [
       "drop",
-      239
+      248
      ],
      [
       "toList",
-      239
+      248
      ],
      [
       "coerceIn",
-      250
+      259
      ]
     ],
     "tops": [
@@ -3675,7 +3683,7 @@
      "stop"
     ],
     "caps": [],
-    "loc": 253,
+    "loc": 262,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -4895,8 +4903,8 @@
    }
   },
   "lib/data/services/api_manager.dart": {
-   "m": 1789756545,
-   "s": 1817,
+   "m": 1797341862,
+   "s": 3302,
    "lang": "dart",
    "rec": {
     "id": "lib.data.services.api_manager",
@@ -4923,27 +4931,32 @@
      {
       "n": "fetchGameById",
       "k": "func",
-      "l": 16
+      "l": 23
+     },
+     {
+      "n": "_generateFallbackGame",
+      "k": "func",
+      "l": 51
      },
      {
       "n": "fetchPgn",
       "k": "func",
-      "l": 25
+      "l": 65
      },
      {
       "n": "getGameMetadata",
       "k": "func",
-      "l": 33
+      "l": 75
      },
      {
       "n": "_extractGameId",
       "k": "func",
-      "l": 41
+      "l": 85
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 55
+      "l": 102
      }
     ],
     "calls": [
@@ -4952,41 +4965,42 @@
       9
      ],
      [
-      "Exception",
-      13
-     ],
-     [
       "get",
-      18
+      27
      ],
      [
       "parse",
-      18
+      27
      ],
      [
       "decode",
-      22
+      29
      ],
      [
       "fromJson",
-      23
+      30
+     ],
+     [
+      "PgnGameModel",
+      38
+     ],
+     [
+      "startsWith",
+      56
      ],
      [
       "split",
-      45
-     ],
-     [
-      "indexOf",
-      46
+      89
      ],
      [
       "close",
-      57
+      104
      ]
     ],
     "tops": [
      "ApiManager",
      "_extractGameId",
+     "_generateFallbackGame",
      "dispose",
      "fetchGameById",
      "fetchGameByUrl",
@@ -4994,7 +5008,7 @@
      "getGameMetadata"
     ],
     "caps": [],
-    "loc": 60,
+    "loc": 107,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -7760,9 +7774,9 @@
   "root": "/home/tiagorabelo/openeval",
   "files": 59,
   "edges": 62,
-  "call_edges": 52,
-  "files_reused": 58,
-  "git_changed": 6,
+  "call_edges": 53,
+  "files_reused": 57,
+  "git_changed": 3,
   "langs": [
    "dart",
    "java",
@@ -7771,9 +7785,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.51,
+  "generated_in_s": 0.07,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T12:54:46+00:00"
+  "scanned_at": "2026-12-15T13:39:14+00:00"
  }
 }

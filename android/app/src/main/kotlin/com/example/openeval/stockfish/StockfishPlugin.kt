@@ -39,6 +39,11 @@ class StockfishPlugin(private val context: com.example.openeval.MainActivity) {
         currentDepth = depth
         executor.execute {
             try {
+                if (isFallbackMode) {
+                    isConfigured = true
+                    handler.post { callback("success") }
+                    return@execute
+                }
                 sendCommand("ucinewgame")
                 sendCommand("setoption name UCI_LimitStrength value true")
                 sendCommand("setoption name UCI_Elo value $elo")
@@ -54,6 +59,10 @@ class StockfishPlugin(private val context: com.example.openeval.MainActivity) {
     fun setPosition(fen: String, moves: List<String>, callback: (String) -> Unit) {
         executor.execute {
             try {
+                if (isFallbackMode) {
+                    handler.post { callback("success") }
+                    return@execute
+                }
                 val cmd = if (fen == "startpos") {
                     "position startpos moves ${moves.joinToString(" ")}"
                 } else {
