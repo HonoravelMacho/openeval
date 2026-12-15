@@ -380,7 +380,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 5,
    "size": 11.75
   },
@@ -451,7 +451,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 5,
    "size": 12.75
   },
@@ -2161,7 +2161,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 0,
    "size": 6.0
   },
@@ -3322,8 +3322,7 @@
  },
  "changed": [
   "AGENTS.md",
-  "lib/engine/stockfish/stockfish_engine.dart",
-  "lib/features/bot_play/controllers/bot_controller.dart"
+  "android/settings.gradle.kts"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -3812,7 +3811,7 @@
    }
   },
   "android/settings.gradle.kts": {
-   "m": 1789756537,
+   "m": 1797358767,
    "s": 771,
    "lang": "kotlin",
    "rec": {
@@ -8227,8 +8226,8 @@
   "files": 59,
   "edges": 63,
   "call_edges": 56,
-  "files_reused": 57,
-  "git_changed": 3,
+  "files_reused": 58,
+  "git_changed": 2,
   "langs": [
    "dart",
    "java",
@@ -8237,9 +8236,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.09,
+  "generated_in_s": 0.08,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T16:48:12+00:00"
+  "scanned_at": "2026-12-15T18:20:14+00:00"
  }
 }

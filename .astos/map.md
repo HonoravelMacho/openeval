@@ -1,5 +1,5 @@
 # ASTOS MAP — openeval
-> Gerado por `astos` em 2026-12-15 16:48 UTC. 59 arquivos · 63 dependências · 56 chamadas inter-arquivo · langs: dart, java, kotlin.
+> Gerado por `astos` em 2026-12-15 18:20 UTC. 59 arquivos · 63 dependências · 56 chamadas inter-arquivo · langs: dart, java, kotlin.
 > Se desatualizado: `astos -f` (atualiza sem abrir o navegador). Detalhe: `.astos/graph.json`. Visual humano: `.astos/index.html`. 3D só regenera com `astos` (sem `-f`).
 > Queries baratas (use em vez de grep): `astos q --symbol X` · `astos q --cap camera` · `astos trace --from A --to B` · `astos impact --file F` · `astos caps` · `astos hubs` · `astos risks` · `astos slice <pasta>` · `astos changed` · `astos status` · `astos explain --symbol X` · `astos hotspots` · `astos dead` · `astos tests --file X`.
 
@@ -29,8 +29,8 @@
 - `lib/data/models/move_analysis_model.dart` [dart] deg=6 :: dep: `lib/core/constants/app_constants.dart`, `lib/core/constants/colors.dart` :: ext: `dart:math` :: def: MoveAnalysisModel:L5, EvalScore:L23, classify():L34, _sigmoidConfidence():L58
 - `lib/data/services/stockfish_service.dart` [dart] deg=5 :: ext: `dart:async` :: def: StockfishService:L5, initialize():L19, stop():L79, dispose():L83 :: calls: configure()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`, setPosition()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`
 - `lib/engine/evaluator/eval_score.dart` [dart] deg=5 :: dep: `lib/core/constants/app_constants.dart` :: ext: `dart:math` :: def: EvalScore:L4, classify():L15, _sigmoidConfidence():L39, toLabel():L47, toColor():L59
-- `lib/engine/stockfish/stockfish_engine.dart` [dart] deg=5 :: dep: `lib/data/services/stockfish_service.dart`, `lib/engine/evaluator/eval_score.dart` :: ext: `dart:async` :: ●changed :: def: StockfishEngine:L4, initialize():L12, getBestMove():L31, stopAnalysis():L39, dispose():L44 :: calls: configure()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`, setPosition()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`
-- `lib/features/bot_play/controllers/bot_controller.dart` [dart] deg=5 :: dep: `lib/data/services/stockfish_service.dart`, `lib/engine/stockfish/stockfish_engine.dart`, `lib/engine/stockfish/stockfish_config.dart` :: ●changed :: def: BotController:L5, _initBoard():L51, setElo():L73, startGame():L78, makeMove():L88, _applyUciMove():L118, stopGame():L141, dispose():L149, StockfishEngine():L18 :: calls: toString()>`lib/engine/uci/uci_command.dart`, configure()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`, setPosition()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`
+- `lib/engine/stockfish/stockfish_engine.dart` [dart] deg=5 :: dep: `lib/data/services/stockfish_service.dart`, `lib/engine/evaluator/eval_score.dart` :: ext: `dart:async` :: def: StockfishEngine:L4, initialize():L12, getBestMove():L31, stopAnalysis():L39, dispose():L44 :: calls: configure()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`, setPosition()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`
+- `lib/features/bot_play/controllers/bot_controller.dart` [dart] deg=5 :: dep: `lib/data/services/stockfish_service.dart`, `lib/engine/stockfish/stockfish_engine.dart`, `lib/engine/stockfish/stockfish_config.dart` :: def: BotController:L5, _initBoard():L51, setElo():L73, startGame():L78, makeMove():L88, _applyUciMove():L118, stopGame():L141, dispose():L149, StockfishEngine():L18 :: calls: toString()>`lib/engine/uci/uci_command.dart`, configure()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`, setPosition()>`android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt`
 - `lib/features/game_importer/controllers/game_importer_controller.dart` [dart] deg=5 :: dep: `lib/data/repositories/game_repository.dart`, `lib/data/models/pgn_game_model.dart`, `lib/core/utils/validators.dart` :: ext: `dart:async` :: def: GameImporterController:L6, setUrl():L26, setDepth():L32, importGame():L37, reset():L83, dispose():L95 :: calls: GameRepository()>`lib/data/repositories/game_repository.dart`, isValidChessComUrl()>`lib/core/utils/validators.dart`, saveGame()>`lib/data/repositories/game_repository.dart`, toString()>`lib/engine/uci/uci_command.dart`
 - `lib/core/constants/app_constants.dart` [dart] deg=4 :: def: AppConstants:L1
 - `lib/core/theme/app_theme.dart` [dart] deg=4 :: dep: `lib/core/constants/colors.dart`, `lib/core/theme/board_themes/board_theme.dart`, `lib/core/theme/piece_sets/piece_set.dart` :: def: AppTheme:L5
@@ -70,7 +70,7 @@
 - `android/app/build.gradle.kts` [kotlin] deg=0 :: todo:2(TODO:L18 Specify your own unique Application ID (https://dev)
 - `android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java` [java] deg=0 :: def: GeneratedPluginRegistrant:L15, registerWith():L17
 - `android/build.gradle.kts` [kotlin] deg=0
-- `android/settings.gradle.kts` [kotlin] deg=0
+- `android/settings.gradle.kts` [kotlin] deg=0 :: ●changed
 - `lib/core/constants/sizes.dart` [dart] deg=0 :: def: AppSizes:L1
 - `lib/core/utils/converter.dart` [dart] deg=0 :: def: Converter:L2, formatCentipawns():L4, formatElo():L8, formatDate():L12, formatTime():L22, generateGameId():L28 :: calls: toString()>`lib/engine/uci/uci_command.dart`
 - `lib/engine/uci/uci_command.dart` [dart] deg=0 :: def: UciCommand:L1, uciNewGameCommand():L23, isReadyCommand():L25, uciInitCommand():L26, quitCommand():L27, depthCommand():L44, infiniteCommand():L47, eloCommand():L50, skillCommand():L55, toString():L62
@@ -92,5 +92,4 @@ entrypoints: `lib/app.dart`, `lib/main.dart`, `android/app/src/main/kotlin/com/e
 órfãos (deg=0, possível morto): `android/app/build.gradle.kts`, `android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java`, `android/build.gradle.kts`, `android/settings.gradle.kts`, `lib/core/constants/sizes.dart`, `lib/core/utils/converter.dart`, `lib/engine/uci/uci_command.dart`, `lib/engine/uci/uci_parser.dart`, `lib/features/analysis/widgets/evaluation_bar.dart`, `lib/features/analysis/widgets/precision_graph.dart`
 
 ## CHANGED (sujos no git — debugue aqui primeiro)
-- `lib/engine/stockfish/stockfish_engine.dart`
-- `lib/features/bot_play/controllers/bot_controller.dart`
+- `android/settings.gradle.kts`
