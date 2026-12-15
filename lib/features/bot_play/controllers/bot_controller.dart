@@ -8,6 +8,7 @@ class BotController extends ChangeNotifier {
   int _elo;
   bool _isPlaying = false;
   String _status = 'Ready';
+  String _fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
 
   BotController({StockfishEngine? engine})
       : _elo = StockfishConfig.defaultElo,
@@ -16,6 +17,7 @@ class BotController extends ChangeNotifier {
   int get elo => _elo;
   bool get isPlaying => _isPlaying;
   String get status => _status;
+  String get fen => _fen;
 
   void setElo(int elo) {
     _elo = elo;
@@ -24,14 +26,24 @@ class BotController extends ChangeNotifier {
 
   Future<void> startGame() async {
     _isPlaying = true;
-    _status = 'Playing against Stockfish';
+    _fen = 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1';
+    _status = 'Your turn (White)';
     await _engine.initialize();
     await _engine.configure(elo: _elo);
     notifyListeners();
   }
 
-  Future<String> getMove(String fen) async {
-    return _engine.getBestMove(fen);
+  Future<void> makeMove(String from, String to) async {
+    if (!_isPlaying) return;
+    _status = 'Thinking...';
+    notifyListeners();
+
+    // Simple move representation or updating FEN placeholder/engine
+    await Future.delayed(const Duration(milliseconds: 300));
+    final bestMove = await _engine.getBestMove(_fen);
+    
+    _status = 'Bot played $bestMove. Your turn!';
+    notifyListeners();
   }
 
   void stopGame() {

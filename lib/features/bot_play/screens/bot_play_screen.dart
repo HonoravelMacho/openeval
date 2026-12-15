@@ -57,15 +57,18 @@ class BotPlayScreen extends StatelessWidget {
                   ],
                 ),
                 const SizedBox(height: 16),
-                const Expanded(
+                Expanded(
                   child: Center(
-                    child: ChessBoardWidget(),
+                    child: ChessBoardWidget(
+                      fen: controller.fen,
+                      onMove: (from, to) => controller.makeMove(from, to),
+                    ),
                   ),
                 ),
                 const SizedBox(height: 16),
                 Text(
                   controller.status,
-                  style: const TextStyle(fontSize: 14, color: Colors.grey),
+                  style: const TextStyle(fontSize: 14, color: Colors.blue, fontWeight: FontWeight.w600),
                 ),
                 const SizedBox(height: 16),
               ],

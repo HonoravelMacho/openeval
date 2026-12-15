@@ -408,35 +408,35 @@
     {
      "n": "setElo",
      "k": "func",
-     "l": 19
+     "l": 21
     },
     {
      "n": "startGame",
      "k": "func",
-     "l": 24
+     "l": 26
     },
     {
-     "n": "getMove",
+     "n": "makeMove",
      "k": "func",
-     "l": 32
+     "l": 35
     },
     {
      "n": "stopGame",
      "k": "func",
-     "l": 36
+     "l": 48
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 44
+     "l": 56
     }
    ],
    "caps": [],
-   "loc": 49,
+   "loc": 61,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 5,
    "size": 12.0
   },
@@ -495,7 +495,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 5,
    "size": 12.0
   },
@@ -881,7 +881,7 @@
     "../../../widgets/chess_board_widget.dart"
    ],
    "externals": [],
-   "symbols": 5,
+   "symbols": 6,
    "defs": [
     {
      "n": "BotPlayScreen",
@@ -907,16 +907,21 @@
      "n": "SizedBox",
      "k": "func",
      "l": 27
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 59
     }
    ],
    "caps": [],
-   "loc": 79,
+   "loc": 82,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
    "changed": true,
    "deg": 3,
-   "size": 9.95
+   "size": 10.2
   },
   {
    "id": "lib.features.game_importer.screens.game_importer_screen",
@@ -960,7 +965,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 3,
    "size": 9.7
   },
@@ -1901,7 +1906,7 @@
     "package:flutter/material.dart"
    ],
    "externals": [],
-   "symbols": 2,
+   "symbols": 12,
    "defs": [
     {
      "n": "ChessBoardWidget",
@@ -1909,19 +1914,69 @@
      "l": 2
     },
     {
+     "n": "createState",
+     "k": "func",
+     "l": 20
+    },
+    {
+     "n": "_ChessBoardWidgetState",
+     "k": "class",
+     "l": 22
+    },
+    {
+     "n": "_parseFen",
+     "k": "func",
+     "l": 25
+    },
+    {
+     "n": "_getPieceSymbol",
+     "k": "func",
+     "l": 48
+    },
+    {
+     "n": "_squareName",
+     "k": "func",
+     "l": 66
+    },
+    {
      "n": "build",
      "k": "func",
-     "l": 16
+     "l": 74
+    },
+    {
+     "n": "BoxShadow",
+     "k": "func",
+     "l": 87
+    },
+    {
+     "n": "GestureDetector",
+     "k": "func",
+     "l": 112
+    },
+    {
+     "n": "setState",
+     "k": "func",
+     "l": 117
+    },
+    {
+     "n": "setState",
+     "k": "func",
+     "l": 123
+    },
+    {
+     "n": "setState",
+     "k": "func",
+     "l": 130
     }
    ],
    "caps": [],
-   "loc": 43,
+   "loc": 198,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 1,
-   "size": 7.4
+   "size": 9.9
   },
   {
    "id": "lib.widgets.elo_slider",
@@ -3041,13 +3096,13 @@
    "lib.features.bot_play.controllers.bot_controller",
    "lib.engine.stockfish.stockfish_engine",
    "StockfishEngine",
-   14
+   15
   ],
   [
    "lib.features.bot_play.controllers.bot_controller",
    "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
    "configure",
-   29
+   32
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
@@ -3158,6 +3213,12 @@
    19
   ],
   [
+   "lib.widgets.chess_board_widget",
+   "lib.engine.uci.uci_command",
+   "toString",
+   69
+  ],
+  [
    "lib.widgets.elo_slider",
    "lib.features.bot_play.screens.bot_play_screen",
    "Padding",
@@ -3246,9 +3307,9 @@
  },
  "changed": [
   "AGENTS.md",
+  "lib/features/bot_play/controllers/bot_controller.dart",
   "lib/features/bot_play/screens/bot_play_screen.dart",
-  "lib/features/game_importer/controllers/game_importer_controller.dart",
-  "lib/features/game_importer/screens/game_importer_screen.dart"
+  "lib/widgets/chess_board_widget.dart"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -6057,8 +6118,8 @@
    }
   },
   "lib/features/bot_play/controllers/bot_controller.dart": {
-   "m": 1789764018,
-   "s": 1171,
+   "m": 1797344882,
+   "s": 1654,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.controllers.bot_controller",
@@ -6080,69 +6141,81 @@
      {
       "n": "setElo",
       "k": "func",
-      "l": 19
+      "l": 21
      },
      {
       "n": "startGame",
       "k": "func",
-      "l": 24
+      "l": 26
      },
      {
-      "n": "getMove",
+      "n": "makeMove",
       "k": "func",
-      "l": 32
+      "l": 35
      },
      {
       "n": "stopGame",
       "k": "func",
-      "l": 36
+      "l": 48
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 44
+      "l": 56
      }
     ],
     "calls": [
      [
       "StockfishEngine",
-      14
+      15
      ],
      [
       "notifyListeners",
-      22
+      24
+     ],
+     [
+      "turn",
+      30
      ],
      [
       "initialize",
-      28
+      31
      ],
      [
       "configure",
-      29
+      32
+     ],
+     [
+      "delayed",
+      42
+     ],
+     [
+      "Duration",
+      42
      ],
      [
       "getBestMove",
-      34
+      43
      ]
     ],
     "tops": [
      "BotController",
      "dispose",
-     "getMove",
+     "makeMove",
      "setElo",
      "startGame",
      "stopGame"
     ],
     "caps": [],
-    "loc": 49,
+    "loc": 61,
     "todos": [],
     "entry": false,
     "pkg": ""
    }
   },
   "lib/features/bot_play/screens/bot_play_screen.dart": {
-   "m": 1797344043,
-   "s": 2760,
+   "m": 1797344891,
+   "s": 2922,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.screens.bot_play_screen",
@@ -6181,6 +6254,11 @@
       "n": "SizedBox",
       "k": "func",
       "l": 27
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 59
      }
     ],
     "calls": [
@@ -6255,6 +6333,10 @@
      [
       "ChessBoardWidget",
       62
+     ],
+     [
+      "makeMove",
+      64
      ]
     ],
     "tops": [
@@ -6265,7 +6347,7 @@
      "build"
     ],
     "caps": [],
-    "loc": 79,
+    "loc": 82,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -7461,8 +7543,8 @@
    }
   },
   "lib/widgets/chess_board_widget.dart": {
-   "m": 1789756545,
-   "s": 1154,
+   "m": 1797344932,
+   "s": 6581,
    "lang": "dart",
    "rec": {
     "id": "lib.widgets.chess_board_widget",
@@ -7479,47 +7561,185 @@
       "l": 2
      },
      {
+      "n": "createState",
+      "k": "func",
+      "l": 20
+     },
+     {
+      "n": "_ChessBoardWidgetState",
+      "k": "class",
+      "l": 22
+     },
+     {
+      "n": "_parseFen",
+      "k": "func",
+      "l": 25
+     },
+     {
+      "n": "_getPieceSymbol",
+      "k": "func",
+      "l": 48
+     },
+     {
+      "n": "_squareName",
+      "k": "func",
+      "l": 66
+     },
+     {
       "n": "build",
       "k": "func",
-      "l": 16
+      "l": 74
+     },
+     {
+      "n": "BoxShadow",
+      "k": "func",
+      "l": 87
+     },
+     {
+      "n": "GestureDetector",
+      "k": "func",
+      "l": 112
+     },
+     {
+      "n": "setState",
+      "k": "func",
+      "l": 117
+     },
+     {
+      "n": "setState",
+      "k": "func",
+      "l": 123
+     },
+     {
+      "n": "setState",
+      "k": "func",
+      "l": 130
      }
     ],
     "calls": [
      [
+      "Function",
+      8
+     ],
+     [
       "Color",
-      11
+      13
+     ],
+     [
+      "generate",
+      27
+     ],
+     [
+      "filled",
+      27
+     ],
+     [
+      "split",
+      28
+     ],
+     [
+      "tryParse",
+      36
+     ],
+     [
+      "parse",
+      37
+     ],
+     [
+      "fromCharCode",
+      68
+     ],
+     [
+      "codeUnitAt",
+      68
+     ],
+     [
+      "toString",
+      69
      ],
      [
       "rotate",
-      17
+      79
+     ],
+     [
+      "AspectRatio",
+      81
      ],
      [
       "Container",
-      19
+      83
      ],
      [
       "BoxDecoration",
-      22
+      84
      ],
      [
       "all",
-      23
+      85
+     ],
+     [
+      "withOpacity",
+      88
+     ],
+     [
+      "Offset",
+      90
      ],
      [
       "builder",
-      25
+      94
+     ],
+     [
+      "NeverScrollableScrollPhysics",
+      95
      ],
      [
       "SliverGridDelegateWithFixedCrossAxisCount",
-      26
+      96
+     ],
+     [
+      "Stack",
+      140
+     ],
+     [
+      "Positioned",
+      144
+     ],
+     [
+      "Text",
+      147
+     ],
+     [
+      "TextStyle",
+      149
+     ],
+     [
+      "Center",
+      171
+     ],
+     [
+      "toUpperCase",
+      176
+     ],
+     [
+      "Shadow",
+      178
      ]
     ],
     "tops": [
+     "BoxShadow",
      "ChessBoardWidget",
-     "build"
+     "GestureDetector",
+     "_ChessBoardWidgetState",
+     "_getPieceSymbol",
+     "_parseFen",
+     "_squareName",
+     "build",
+     "createState",
+     "setState"
     ],
     "caps": [],
-    "loc": 43,
+    "loc": 198,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -7926,7 +8146,7 @@
   "root": "/home/tiagorabelo/openeval",
   "files": 59,
   "edges": 63,
-  "call_edges": 55,
+  "call_edges": 56,
   "files_reused": 56,
   "git_changed": 4,
   "langs": [
@@ -7937,9 +8157,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.3,
+  "generated_in_s": 0.2,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T14:15:55+00:00"
+  "scanned_at": "2026-12-15T14:30:07+00:00"
  }
 }
