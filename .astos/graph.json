@@ -367,20 +367,20 @@
     {
      "n": "stopAnalysis",
      "k": "func",
-     "l": 35
+     "l": 39
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 40
+     "l": 44
     }
    ],
    "caps": [],
-   "loc": 45,
+   "loc": 49,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 5,
    "size": 11.75
   },
@@ -398,7 +398,7 @@
     "package:openeval/engine/stockfish/stockfish_config.dart"
    ],
    "externals": [],
-   "symbols": 6,
+   "symbols": 9,
    "defs": [
     {
      "n": "BotController",
@@ -406,39 +406,54 @@
      "l": 5
     },
     {
+     "n": "_initBoard",
+     "k": "func",
+     "l": 51
+    },
+    {
      "n": "setElo",
      "k": "func",
-     "l": 21
+     "l": 73
     },
     {
      "n": "startGame",
      "k": "func",
-     "l": 26
+     "l": 78
     },
     {
      "n": "makeMove",
      "k": "func",
-     "l": 35
+     "l": 88
+    },
+    {
+     "n": "_applyUciMove",
+     "k": "func",
+     "l": 118
     },
     {
      "n": "stopGame",
      "k": "func",
-     "l": 48
+     "l": 141
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 56
+     "l": 149
+    },
+    {
+     "n": "StockfishEngine",
+     "k": "func",
+     "l": 18
     }
    ],
    "caps": [],
-   "loc": 61,
+   "loc": 154,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
    "changed": true,
    "deg": 5,
-   "size": 12.0
+   "size": 12.75
   },
   {
    "id": "lib.features.game_importer.controllers.game_importer_controller",
@@ -919,7 +934,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 3,
    "size": 10.2
   },
@@ -1974,7 +1989,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 1,
    "size": 9.9
   },
@@ -3051,10 +3066,10 @@
    17
   ],
   [
-   "lib.features.analysis.controllers.analysis_controller",
    "lib.engine.stockfish.stockfish_engine",
-   "StockfishEngine",
-   22
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "setPosition",
+   36
   ],
   [
    "lib.features.analysis.controllers.analysis_controller",
@@ -3094,15 +3109,21 @@
   ],
   [
    "lib.features.bot_play.controllers.bot_controller",
-   "lib.engine.stockfish.stockfish_engine",
-   "StockfishEngine",
-   15
+   "lib.engine.uci.uci_command",
+   "toString",
+   47
   ],
   [
    "lib.features.bot_play.controllers.bot_controller",
    "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
    "configure",
-   32
+   85
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "setPosition",
+   101
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
@@ -3175,12 +3196,6 @@
    "lib.engine.uci.uci_command",
    "toString",
    49
-  ],
-  [
-   "lib.features.png_analysis.controllers.png_analysis_controller",
-   "lib.engine.stockfish.stockfish_engine",
-   "StockfishEngine",
-   15
   ],
   [
    "lib.features.png_analysis.screens.png_analysis_screen",
@@ -3307,9 +3322,8 @@
  },
  "changed": [
   "AGENTS.md",
-  "lib/features/bot_play/controllers/bot_controller.dart",
-  "lib/features/bot_play/screens/bot_play_screen.dart",
-  "lib/widgets/chess_board_widget.dart"
+  "lib/engine/stockfish/stockfish_engine.dart",
+  "lib/features/bot_play/controllers/bot_controller.dart"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -5363,8 +5377,8 @@
    }
   },
   "lib/engine/stockfish/stockfish_engine.dart": {
-   "m": 1789763829,
-   "s": 1035,
+   "m": 1797353216,
+   "s": 1161,
    "lang": "dart",
    "rec": {
     "id": "lib.engine.stockfish.stockfish_engine",
@@ -5396,12 +5410,12 @@
      {
       "n": "stopAnalysis",
       "k": "func",
-      "l": 35
+      "l": 39
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 40
+      "l": 44
      }
     ],
     "calls": [
@@ -5414,8 +5428,12 @@
       25
      ],
      [
+      "setPosition",
+      36
+     ],
+     [
       "stop",
-      38
+      42
      ]
     ],
     "tops": [
@@ -5426,7 +5444,7 @@
      "stopAnalysis"
     ],
     "caps": [],
-    "loc": 45,
+    "loc": 49,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -6118,8 +6136,8 @@
    }
   },
   "lib/features/bot_play/controllers/bot_controller.dart": {
-   "m": 1797344882,
-   "s": 1654,
+   "m": 1797353162,
+   "s": 4115,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.controllers.bot_controller",
@@ -6139,67 +6157,129 @@
       "l": 5
      },
      {
+      "n": "_initBoard",
+      "k": "func",
+      "l": 51
+     },
+     {
       "n": "setElo",
       "k": "func",
-      "l": 21
+      "l": 73
      },
      {
       "n": "startGame",
       "k": "func",
-      "l": 26
+      "l": 78
      },
      {
       "n": "makeMove",
       "k": "func",
-      "l": 35
+      "l": 88
+     },
+     {
+      "n": "_applyUciMove",
+      "k": "func",
+      "l": 118
      },
      {
       "n": "stopGame",
       "k": "func",
-      "l": 48
+      "l": 141
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 56
+      "l": 149
+     },
+     {
+      "n": "StockfishEngine",
+      "k": "func",
+      "l": 18
      }
     ],
     "calls": [
      [
-      "StockfishEngine",
-      15
-     ],
-     [
-      "notifyListeners",
-      24
-     ],
-     [
-      "turn",
-      30
-     ],
-     [
-      "initialize",
+      "StringBuffer",
       31
      ],
      [
+      "write",
+      38
+     ],
+     [
+      "add",
+      47
+     ],
+     [
+      "toString",
+      47
+     ],
+     [
+      "join",
+      49
+     ],
+     [
+      "generate",
+      53
+     ],
+     [
+      "filled",
+      53
+     ],
+     [
+      "split",
+      54
+     ],
+     [
+      "tryParse",
+      62
+     ],
+     [
+      "parse",
+      63
+     ],
+     [
+      "notifyListeners",
+      76
+     ],
+     [
+      "clear",
+      82
+     ],
+     [
+      "turn",
+      83
+     ],
+     [
+      "initialize",
+      84
+     ],
+     [
       "configure",
-      32
+      85
      ],
      [
-      "delayed",
-      42
-     ],
-     [
-      "Duration",
-      42
+      "setPosition",
+      101
      ],
      [
       "getBestMove",
-      43
+      102
+     ],
+     [
+      "substring",
+      105
+     ],
+     [
+      "codeUnitAt",
+      121
      ]
     ],
     "tops": [
      "BotController",
+     "StockfishEngine",
+     "_applyUciMove",
+     "_initBoard",
      "dispose",
      "makeMove",
      "setElo",
@@ -6207,7 +6287,7 @@
      "stopGame"
     ],
     "caps": [],
-    "loc": 61,
+    "loc": 154,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -8147,8 +8227,8 @@
   "files": 59,
   "edges": 63,
   "call_edges": 56,
-  "files_reused": 56,
-  "git_changed": 4,
+  "files_reused": 57,
+  "git_changed": 3,
   "langs": [
    "dart",
    "java",
@@ -8157,9 +8237,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.2,
+  "generated_in_s": 0.09,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T14:30:07+00:00"
+  "scanned_at": "2026-12-15T16:48:12+00:00"
  }
 }

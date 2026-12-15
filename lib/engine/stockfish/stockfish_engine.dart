@@ -33,6 +33,10 @@ class StockfishEngine {
     return _service.getBestMove(fen);
   }
 
+  Future<void> setPosition(String fen, {List<String>? moves}) async {
+    await _service.setPosition(fen, moves: moves);
+  }
+
   void stopAnalysis() {
     _isAnalyzing = false;
     _service.stop();
