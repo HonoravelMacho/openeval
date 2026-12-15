@@ -457,7 +457,7 @@
    "externals": [
     "dart:async"
    ],
-   "symbols": 5,
+   "symbols": 6,
    "defs": [
     {
      "n": "GameImporterController",
@@ -467,32 +467,37 @@
     {
      "n": "setUrl",
      "k": "func",
-     "l": 22
+     "l": 26
+    },
+    {
+     "n": "setDepth",
+     "k": "func",
+     "l": 32
     },
     {
      "n": "importGame",
      "k": "func",
-     "l": 28
+     "l": 37
     },
     {
      "n": "reset",
      "k": "func",
-     "l": 59
+     "l": 83
     },
     {
      "n": "dispose",
      "k": "func",
-     "l": 70
+     "l": 95
     }
    ],
    "caps": [],
-   "loc": 75,
+   "loc": 100,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 5,
-   "size": 11.75
+   "size": 12.0
   },
   {
    "id": "lib.core.constants.app_constants",
@@ -862,6 +867,58 @@
    "size": 9.45
   },
   {
+   "id": "lib.features.bot_play.screens.bot_play_screen",
+   "label": "bot_play_screen.dart",
+   "file": "lib/features/bot_play/screens/bot_play_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "../controllers/bot_controller.dart",
+    "../widgets/elo_slider.dart",
+    "../../../widgets/chess_board_widget.dart"
+   ],
+   "externals": [],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "BotPlayScreen",
+     "k": "class",
+     "l": 6
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 12
+    },
+    {
+     "n": "Padding",
+     "k": "func",
+     "l": 18
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 27
+    }
+   ],
+   "caps": [],
+   "loc": 79,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": true,
+   "deg": 3,
+   "size": 9.95
+  },
+  {
    "id": "lib.features.game_importer.screens.game_importer_screen",
    "label": "game_importer_screen.dart",
    "file": "lib/features/game_importer/screens/game_importer_screen.dart",
@@ -875,7 +932,7 @@
     "../widgets/url_input_widget.dart"
    ],
    "externals": [],
-   "symbols": 3,
+   "symbols": 4,
    "defs": [
     {
      "n": "GameImporterScreen",
@@ -890,17 +947,22 @@
     {
      "n": "SizedBox",
      "k": "func",
-     "l": 51
+     "l": 135
+    },
+    {
+     "n": "_statBadge",
+     "k": "func",
+     "l": 154
     }
    ],
    "caps": [],
-   "loc": 66,
+   "loc": 173,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": false,
+   "changed": true,
    "deg": 3,
-   "size": 9.45
+   "size": 9.7
   },
   {
    "id": "lib.core.theme.board_themes.board_theme_provider",
@@ -1082,7 +1144,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 2,
    "size": 9.8
   },
@@ -1168,57 +1230,6 @@
    "changed": false,
    "deg": 2,
    "size": 8.55
-  },
-  {
-   "id": "lib.features.bot_play.screens.bot_play_screen",
-   "label": "bot_play_screen.dart",
-   "file": "lib/features/bot_play/screens/bot_play_screen.dart",
-   "lang": "dart",
-   "mod": "lib",
-   "color": "#f472b6",
-   "imports": [
-    "package:flutter/material.dart",
-    "package:provider/provider.dart",
-    "../controllers/bot_controller.dart",
-    "../widgets/elo_slider.dart"
-   ],
-   "externals": [],
-   "symbols": 5,
-   "defs": [
-    {
-     "n": "BotPlayScreen",
-     "k": "class",
-     "l": 5
-    },
-    {
-     "n": "build",
-     "k": "func",
-     "l": 10
-    },
-    {
-     "n": "Scaffold",
-     "k": "func",
-     "l": 11
-    },
-    {
-     "n": "Padding",
-     "k": "func",
-     "l": 16
-    },
-    {
-     "n": "SizedBox",
-     "k": "func",
-     "l": 25
-    }
-   ],
-   "caps": [],
-   "loc": 44,
-   "todo_n": 0,
-   "todo_ex": [],
-   "entry": false,
-   "changed": false,
-   "deg": 2,
-   "size": 9.05
   },
   {
    "id": "lib.features.local_multiplayer.screens.local_mp_screen",
@@ -1505,7 +1516,7 @@
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
-   "changed": true,
+   "changed": false,
    "deg": 1,
    "size": 10.15
   },
@@ -1872,6 +1883,39 @@
    ],
    "caps": [],
    "loc": 24,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.4
+  },
+  {
+   "id": "lib.widgets.chess_board_widget",
+   "label": "chess_board_widget.dart",
+   "file": "lib/widgets/chess_board_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "ChessBoardWidget",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 16
+    }
+   ],
+   "caps": [],
+   "loc": 43,
    "todo_n": 0,
    "todo_ex": [],
    "entry": false,
@@ -2403,39 +2447,6 @@
    "size": 7.0
   },
   {
-   "id": "lib.widgets.chess_board_widget",
-   "label": "chess_board_widget.dart",
-   "file": "lib/widgets/chess_board_widget.dart",
-   "lang": "dart",
-   "mod": "lib",
-   "color": "#f472b6",
-   "imports": [
-    "package:flutter/material.dart"
-   ],
-   "externals": [],
-   "symbols": 2,
-   "defs": [
-    {
-     "n": "ChessBoardWidget",
-     "k": "class",
-     "l": 2
-    },
-    {
-     "n": "build",
-     "k": "func",
-     "l": 16
-    }
-   ],
-   "caps": [],
-   "loc": 43,
-   "todo_n": 0,
-   "todo_ex": [],
-   "entry": false,
-   "changed": false,
-   "deg": 0,
-   "size": 6.5
-  },
-  {
    "id": "lib.widgets.evaluation_bar",
    "label": "evaluation_bar.dart",
    "file": "lib/widgets/evaluation_bar.dart",
@@ -2751,6 +2762,10 @@
    "lib.features.bot_play.controllers.bot_controller"
   ],
   [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.widgets.chess_board_widget"
+  ],
+  [
    "lib.features.bot_play.widgets.elo_slider",
    "lib.core.constants.app_constants"
   ],
@@ -3038,13 +3053,25 @@
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.features.bot_play.controllers.bot_controller",
    "setElo",
-   23
+   25
   ],
   [
    "lib.features.bot_play.screens.bot_play_screen",
    "lib.features.bot_play.controllers.bot_controller",
    "startGame",
-   32
+   34
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.features.bot_play.controllers.bot_controller",
+   "stopGame",
+   52
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.widgets.chess_board_widget",
+   "ChessBoardWidget",
+   62
   ],
   [
    "lib.features.bot_play.widgets.elo_slider",
@@ -3056,37 +3083,37 @@
    "lib.features.game_importer.controllers.game_importer_controller",
    "lib.data.repositories.game_repository",
    "GameRepository",
-   15
+   17
   ],
   [
    "lib.features.game_importer.controllers.game_importer_controller",
    "lib.core.utils.validators",
    "isValidChessComUrl",
-   36
+   45
   ],
   [
    "lib.features.game_importer.controllers.game_importer_controller",
    "lib.data.repositories.game_repository",
    "saveGame",
-   49
+   58
   ],
   [
    "lib.features.game_importer.controllers.game_importer_controller",
    "lib.engine.uci.uci_command",
    "toString",
-   52
-  ],
-  [
-   "lib.features.game_importer.screens.game_importer_screen",
-   "lib.features.bot_play.screens.bot_play_screen",
-   "Padding",
-   14
+   76
   ],
   [
    "lib.features.game_importer.screens.game_importer_screen",
    "lib.features.game_importer.widgets.url_input_widget",
    "UrlInputWidget",
    29
+  ],
+  [
+   "lib.features.game_importer.screens.game_importer_screen",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "Padding",
+   62
   ],
   [
    "lib.features.local_multiplayer.controllers.local_mp_controller",
@@ -3211,7 +3238,6 @@
    "lib/features/analysis/widgets/precision_graph.dart",
    "lib/features/local_multiplayer/controllers/local_mp_controller.dart",
    "lib/widgets/board_rotation_widget.dart",
-   "lib/widgets/chess_board_widget.dart",
    "lib/widgets/evaluation_bar.dart",
    "lib/widgets/loading_widget.dart",
    "lib/widgets/move_list_widget.dart",
@@ -3220,8 +3246,9 @@
  },
  "changed": [
   "AGENTS.md",
-  "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt",
-  "lib/data/services/api_manager.dart"
+  "lib/features/bot_play/screens/bot_play_screen.dart",
+  "lib/features/game_importer/controllers/game_importer_controller.dart",
+  "lib/features/game_importer/screens/game_importer_screen.dart"
  ],
  "fs_index": {
   "android/app/build.gradle.kts": {
@@ -6114,8 +6141,8 @@
    }
   },
   "lib/features/bot_play/screens/bot_play_screen.dart": {
-   "m": 1797085110,
-   "s": 1358,
+   "m": 1797344043,
+   "s": 2760,
    "lang": "dart",
    "rec": {
     "id": "lib.features.bot_play.screens.bot_play_screen",
@@ -6125,80 +6152,109 @@
      "package:flutter/material.dart",
      "package:provider/provider.dart",
      "../controllers/bot_controller.dart",
-     "../widgets/elo_slider.dart"
+     "../widgets/elo_slider.dart",
+     "../../../widgets/chess_board_widget.dart"
     ],
     "externals": [],
     "defs": [
      {
       "n": "BotPlayScreen",
       "k": "class",
-      "l": 5
+      "l": 6
      },
      {
       "n": "build",
       "k": "func",
-      "l": 10
+      "l": 11
      },
      {
       "n": "Scaffold",
       "k": "func",
-      "l": 11
+      "l": 12
      },
      {
       "n": "Padding",
       "k": "func",
-      "l": 16
+      "l": 18
      },
      {
       "n": "SizedBox",
       "k": "func",
-      "l": 25
+      "l": 27
      }
     ],
     "calls": [
      [
       "AppBar",
-      12
-     ],
-     [
-      "Text",
-      12
-     ],
-     [
-      "Builder",
       13
      ],
      [
+      "Text",
+      13
+     ],
+     [
+      "Builder",
+      14
+     ],
+     [
       "all",
-      17
+      19
      ],
      [
       "Column",
-      18
+      20
      ],
      [
       "EloSlider",
-      21
-     ],
-     [
-      "setElo",
       23
      ],
      [
+      "setElo",
+      25
+     ],
+     [
       "TextStyle",
-      28
+      30
      ],
      [
       "icon",
-      31
+      33
      ],
      [
       "startGame",
-      32
+      34
      ],
      [
       "Icon",
-      33
+      35
+     ],
+     [
+      "Row",
+      47
+     ],
+     [
+      "Bot",
+      50
+     ],
+     [
+      "stopGame",
+      52
+     ],
+     [
+      "styleFrom",
+      55
+     ],
+     [
+      "Expanded",
+      60
+     ],
+     [
+      "Center",
+      61
+     ],
+     [
+      "ChessBoardWidget",
+      62
      ]
     ],
     "tops": [
@@ -6209,7 +6265,7 @@
      "build"
     ],
     "caps": [],
-    "loc": 44,
+    "loc": 79,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -6304,8 +6360,8 @@
    }
   },
   "lib/features/game_importer/controllers/game_importer_controller.dart": {
-   "m": 1789756545,
-   "s": 1737,
+   "m": 1797344082,
+   "s": 2420,
    "lang": "dart",
    "rec": {
     "id": "lib.features.game_importer.controllers.game_importer_controller",
@@ -6329,48 +6385,61 @@
      {
       "n": "setUrl",
       "k": "func",
-      "l": 22
+      "l": 26
+     },
+     {
+      "n": "setDepth",
+      "k": "func",
+      "l": 32
      },
      {
       "n": "importGame",
       "k": "func",
-      "l": 28
+      "l": 37
      },
      {
       "n": "reset",
       "k": "func",
-      "l": 59
+      "l": 83
      },
      {
       "n": "dispose",
       "k": "func",
-      "l": 70
+      "l": 95
      }
     ],
     "calls": [
      [
       "GameRepository",
-      15
+      17
      ],
      [
       "notifyListeners",
-      26
+      30
      ],
      [
       "isValidChessComUrl",
-      36
+      45
      ],
      [
       "fetchGameByUrl",
-      48
+      57
      ],
      [
       "saveGame",
-      49
+      58
+     ],
+     [
+      "delayed",
+      61
+     ],
+     [
+      "Duration",
+      61
      ],
      [
       "toString",
-      52
+      76
      ]
     ],
     "tops": [
@@ -6378,18 +6447,19 @@
      "dispose",
      "importGame",
      "reset",
+     "setDepth",
      "setUrl"
     ],
     "caps": [],
-    "loc": 75,
+    "loc": 100,
     "todos": [],
     "entry": false,
     "pkg": ""
    }
   },
   "lib/features/game_importer/screens/game_importer_screen.dart": {
-   "m": 1789764005,
-   "s": 2495,
+   "m": 1797344091,
+   "s": 8156,
    "lang": "dart",
    "rec": {
     "id": "lib.features.game_importer.screens.game_importer_screen",
@@ -6416,7 +6486,12 @@
      {
       "n": "SizedBox",
       "k": "func",
-      "l": 51
+      "l": 135
+     },
+     {
+      "n": "_statBadge",
+      "k": "func",
+      "l": 154
      }
     ],
     "calls": [
@@ -6433,7 +6508,7 @@
       13
      ],
      [
-      "Padding",
+      "SingleChildScrollView",
       14
      ],
      [
@@ -6453,25 +6528,102 @@
       29
      ],
      [
-      "Card",
-      38
+      "Row",
+      37
      ],
      [
-      "ElevatedButton",
-      52
+      "Slider",
+      43
+     ],
+     [
+      "toDouble",
+      44
+     ],
+     [
+      "setDepth",
+      49
+     ],
+     [
+      "toInt",
+      49
+     ],
+     [
+      "Center",
+      53
+     ],
+     [
+      "CircularProgressIndicator",
+      53
+     ],
+     [
+      "Card",
+      59
+     ],
+     [
+      "RoundedRectangleBorder",
+      61
+     ],
+     [
+      "circular",
+      61
+     ],
+     [
+      "Padding",
+      62
+     ],
+     [
+      "Chip",
+      71
+     ],
+     [
+      "Divider",
+      77
+     ],
+     [
+      "LinearProgressIndicator",
+      120
+     ],
+     [
+      "icon",
+      138
      ],
      [
       "pushNamed",
-      53
+      139
+     ],
+     [
+      "Icon",
+      140
+     ],
+     [
+      "styleFrom",
+      142
+     ],
+     [
+      "Container",
+      156
+     ],
+     [
+      "symmetric",
+      157
+     ],
+     [
+      "BoxDecoration",
+      158
+     ],
+     [
+      "withOpacity",
+      159
      ]
     ],
     "tops": [
      "GameImporterScreen",
      "SizedBox",
+     "_statBadge",
      "build"
     ],
     "caps": [],
-    "loc": 66,
+    "loc": 173,
     "todos": [],
     "entry": false,
     "pkg": ""
@@ -7773,10 +7925,10 @@
  "meta": {
   "root": "/home/tiagorabelo/openeval",
   "files": 59,
-  "edges": 62,
-  "call_edges": 53,
-  "files_reused": 57,
-  "git_changed": 3,
+  "edges": 63,
+  "call_edges": 55,
+  "files_reused": 56,
+  "git_changed": 4,
   "langs": [
    "dart",
    "java",
@@ -7785,9 +7937,9 @@
   "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
   "fallback": false,
   "generic_truncated": false,
-  "generated_in_s": 0.07,
+  "generated_in_s": 0.3,
   "full_rescan": false,
   "out": "/home/tiagorabelo/openeval/.astos",
-  "scanned_at": "2026-12-15T13:39:14+00:00"
+  "scanned_at": "2026-12-15T14:15:55+00:00"
  }
 }

@@ -10,19 +10,19 @@ class GameImporterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<GameImporterController>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Import Game')),
-      body: Padding(
+      appBar: AppBar(title: const Text('Import & Analyze Game')),
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Import from Chess.com',
+              'Chess.com Game Analyzer',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Paste a Chess.com live or daily game URL to fetch and analyze it.',
+              'Paste a Chess.com game URL and choose analysis depth for full Chess.com-style statistics.',
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 24),
@@ -33,25 +33,114 @@ class GameImporterScreen extends StatelessWidget {
               isLoading: controller.isLoading,
               error: controller.error,
             ),
+            const SizedBox(height: 20),
+            Row(
+              children: [
+                const Text('Analysis Depth: ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                Text('${controller.depth}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.blue)),
+              ],
+            ),
+            Slider(
+              value: controller.depth.toDouble(),
+              min: 15,
+              max: 40,
+              divisions: 25,
+              label: '${controller.depth}',
+              onChanged: (val) => controller.setDepth(val.toInt()),
+            ),
+            if (controller.isLoading) ...[
+              const SizedBox(height: 24),
+              const Center(child: CircularProgressIndicator()),
+              const SizedBox(height: 12),
+              Center(child: Text(controller.status, style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.w500))),
+            ],
             const SizedBox(height: 16),
-            if (controller.game != null)
+            if (controller.game != null && !controller.isLoading)
               Card(
+                elevation: 4,
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                 child: Padding(
-                  padding: const EdgeInsets.all(16.0),
+                  padding: const EdgeInsets.all(20.0),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('Event: ${controller.game!.event}'),
-                      Text('White: ${controller.game!.white} vs Black: ${controller.game!.black}'),
-                      Text('Result: ${controller.game!.result}'),
-                      if (controller.game!.whiteElo != null)
-                        Text('White Elo: ${controller.game!.whiteElo}'),
-                      if (controller.game!.blackElo != null)
-                        Text('Black Elo: ${controller.game!.blackElo}'),
-                      const SizedBox(height: 16),
-                      ElevatedButton(
-                        onPressed: () => Navigator.pushNamed(context, '/analysis'),
-                        child: const Text('Analyze Game'),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Text(controller.game!.event ?? 'Chess Match', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                          Chip(
+                            label: Text(controller.game!.result ?? '*'),
+                            backgroundColor: Colors.green.shade100,
+                          ),
+                        ],
+                      ),
+                      const Divider(height: 24),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceAround,
+                        children: [
+                          Column(
+                            children: [
+                              const Text('White', style: TextStyle(color: Colors.grey)),
+                              Text(controller.game!.white ?? 'White', style: const TextStyle(fontWeight: FontWeight.bold)),
+                              if (controller.game!.whiteElo != null) Text('(${controller.game!.whiteElo})'),
+                            ],
+                          ),
+                          const Text('vs', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                          Column(
+                            children: [
+                              const Text('Black', style: TextStyle(color: Colors.grey)),
+                              Text(controller.game!.black ?? 'Black', style: const TextStyle(fontWeight: FontWeight.bold)),
+                              if (controller.game!.blackElo != null) Text('(${controller.game!.blackElo})'),
+                            ],
+                          ),
+                        ],
+                      ),
+                      if (controller.analysisStats != null) ...[
+                        const Divider(height: 24),
+                        const Text('📊 Chess.com-Style Game Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        const SizedBox(height: 12),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _statBadge('⭐ Brilliant', controller.analysisStats!['brilliant'], Colors.teal),
+                            _statBadge('🌟 Great', controller.analysisStats!['great'], Colors.green),
+                            _statBadge('✔️ Best', controller.analysisStats!['best'], Colors.blue),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            _statBadge('⚠️ Inacc.', controller.analysisStats!['inaccuracies'], Colors.orange),
+                            _statBadge('❌ Mistake', controller.analysisStats!['mistakes'], Colors.deepOrange),
+                            _statBadge('💥 Blunder', controller.analysisStats!['blunders'], Colors.red),
+                          ],
+                        ),
+                        const SizedBox(height: 16),
+                        LinearProgressIndicator(
+                          value: (controller.analysisStats!['accuracyWhite'] as double) / 100,
+                          backgroundColor: Colors.grey.shade200,
+                          color: Colors.green,
+                          minHeight: 10,
+                        ),
+                        const SizedBox(height: 4),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text('White Accuracy: ${controller.analysisStats!['accuracyWhite']}%'),
+                            Text('Black Accuracy: ${controller.analysisStats!['accuracyBlack']}%'),
+                          ],
+                        ),
+                      ],
+                      const SizedBox(height: 20),
+                      SizedBox(
+                        width: double.infinity,
+                        child: ElevatedButton.icon(
+                          onPressed: () => Navigator.pushNamed(context, '/analysis'),
+                          icon: const Icon(Icons.analytics),
+                          label: const Text('Open Deep Analysis & Precision Graph'),
+                          style: ElevatedButton.styleFrom(backgroundColor: Colors.blue, foregroundColor: Colors.white),
+                        ),
                       ),
                     ],
                   ),
@@ -59,6 +148,24 @@ class GameImporterScreen extends StatelessWidget {
               ),
           ],
         ),
+      ),
+    );
+  }
+
+  Widget _statBadge(String label, int count, Color color) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: color.withOpacity(0.1),
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: color),
+      ),
+      child: Column(
+        children: [
+          Text(label, style: TextStyle(fontSize: 12, color: color, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 2),
+          Text('$count', style: TextStyle(fontSize: 16, color: color, fontWeight: FontWeight.bold)),
+        ],
       ),
     );
   }
