@@ -1,5 +1,5 @@
 # ASTOS MAP — openeval
-> Gerado por `astos` em 2026-12-15 21:46 UTC. 59 arquivos · 63 dependências · 54 chamadas inter-arquivo · langs: dart, java, kotlin.
+> Gerado por `astos` em 2026-12-15 21:53 UTC. 59 arquivos · 63 dependências · 54 chamadas inter-arquivo · langs: dart, java, kotlin.
 > Se desatualizado: `astos -f` (atualiza sem abrir o navegador). Detalhe: `.astos/graph.json`. Visual humano: `.astos/index.html`. 3D só regenera com `astos` (sem `-f`).
 > Queries baratas (use em vez de grep): `astos q --symbol X` · `astos q --cap camera` · `astos trace --from A --to B` · `astos impact --file F` · `astos caps` · `astos hubs` · `astos risks` · `astos slice <pasta>` · `astos changed` · `astos status` · `astos explain --symbol X` · `astos hotspots` · `astos dead` · `astos tests --file X`.
 
