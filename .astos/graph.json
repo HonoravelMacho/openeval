@@ -1,0 +1,7779 @@
+{
+ "nodes": [
+  {
+   "id": "lib.app",
+   "label": "app.dart",
+   "file": "lib/app.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "package:openeval/core/theme/app_theme.dart",
+    "package:openeval/core/theme/board_themes/board_theme_provider.dart",
+    "package:openeval/core/theme/piece_sets/piece_set_provider.dart",
+    "package:openeval/features/game_importer/screens/game_importer_screen.dart",
+    "package:openeval/features/game_importer/controllers/game_importer_controller.dart",
+    "package:openeval/features/analysis/screens/analysis_screen.dart",
+    "package:openeval/features/analysis/controllers/analysis_controller.dart",
+    "package:openeval/features/bot_play/screens/bot_play_screen.dart",
+    "package:openeval/features/bot_play/controllers/bot_controller.dart",
+    "package:openeval/features/local_multiplayer/screens/local_mp_screen.dart",
+    "package:openeval/features/settings/controllers/settings_controller.dart",
+    "package:openeval/features/settings/screens/settings_screen.dart",
+    "package:openeval/features/png_analysis/controllers/png_analysis_controller.dart",
+    "package:openeval/features/png_analysis/screens/png_analysis_screen.dart"
+   ],
+   "externals": [],
+   "symbols": 17,
+   "defs": [
+    {
+     "n": "App",
+     "k": "class",
+     "l": 17
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "MultiProvider",
+     "k": "func",
+     "l": 23
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 26
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 27
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 28
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 29
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 30
+    },
+    {
+     "n": "ChangeNotifierProvider",
+     "k": "func",
+     "l": 31
+    },
+    {
+     "n": "MainScreen",
+     "k": "class",
+     "l": 51
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 56
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 57
+    },
+    {
+     "n": "_buildMenuCard",
+     "k": "func",
+     "l": 78
+    },
+    {
+     "n": "_buildMenuCard",
+     "k": "func",
+     "l": 84
+    },
+    {
+     "n": "_buildMenuCard",
+     "k": "func",
+     "l": 90
+    },
+    {
+     "n": "_buildMenuCard",
+     "k": "func",
+     "l": 96
+    },
+    {
+     "n": "_buildMenuCard",
+     "k": "func",
+     "l": 102
+    }
+   ],
+   "caps": [],
+   "loc": 138,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": true,
+   "changed": false,
+   "deg": 16,
+   "size": 24.65
+  },
+  {
+   "id": "lib.features.analysis.controllers.analysis_controller",
+   "label": "analysis_controller.dart",
+   "file": "lib/features/analysis/controllers/analysis_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:openeval/data/services/stockfish_service.dart",
+    "package:openeval/engine/stockfish/stockfish_engine.dart",
+    "package:openeval/data/repositories/analysis_repository.dart",
+    "package:openeval/data/models/move_analysis_model.dart",
+    "package:openeval/engine/evaluator/eval_score.dart",
+    "dart:async"
+   ],
+   "externals": [
+    "dart:async"
+   ],
+   "symbols": 6,
+   "defs": [
+    {
+     "n": "AnalysisController",
+     "k": "class",
+     "l": 8
+    },
+    {
+     "n": "_updateAnalysis",
+     "k": "func",
+     "l": 57
+    },
+    {
+     "n": "calculatePrecision",
+     "k": "func",
+     "l": 73
+    },
+    {
+     "n": "setDepth",
+     "k": "func",
+     "l": 81
+    },
+    {
+     "n": "stopAnalysis",
+     "k": "func",
+     "l": 86
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 95
+    }
+   ],
+   "caps": [],
+   "loc": 100,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 7,
+   "size": 13.8
+  },
+  {
+   "id": "lib.data.models.move_analysis_model",
+   "label": "move_analysis_model.dart",
+   "file": "lib/data/models/move_analysis_model.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/app_constants.dart",
+    "package:openeval/core/constants/colors.dart",
+    "dart:math"
+   ],
+   "externals": [
+    "dart:math"
+   ],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "MoveAnalysisModel",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "EvalScore",
+     "k": "class",
+     "l": 23
+    },
+    {
+     "n": "classify",
+     "k": "func",
+     "l": 34
+    },
+    {
+     "n": "_sigmoidConfidence",
+     "k": "func",
+     "l": 58
+    }
+   ],
+   "caps": [],
+   "loc": 67,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 6,
+   "size": 12.4
+  },
+  {
+   "id": "lib.data.services.stockfish_service",
+   "label": "stockfish_service.dart",
+   "file": "lib/data/services/stockfish_service.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:flutter/services.dart",
+    "package:path_provider/path_provider.dart",
+    "dart:async"
+   ],
+   "externals": [
+    "dart:async"
+   ],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "StockfishService",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "initialize",
+     "k": "func",
+     "l": 19
+    },
+    {
+     "n": "stop",
+     "k": "func",
+     "l": 79
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 83
+    }
+   ],
+   "caps": [],
+   "loc": 89,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 5,
+   "size": 11.5
+  },
+  {
+   "id": "lib.engine.evaluator.eval_score",
+   "label": "eval_score.dart",
+   "file": "lib/engine/evaluator/eval_score.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/app_constants.dart",
+    "dart:math"
+   ],
+   "externals": [
+    "dart:math"
+   ],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "EvalScore",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "classify",
+     "k": "func",
+     "l": 15
+    },
+    {
+     "n": "_sigmoidConfidence",
+     "k": "func",
+     "l": 39
+    },
+    {
+     "n": "toLabel",
+     "k": "func",
+     "l": 47
+    },
+    {
+     "n": "toColor",
+     "k": "func",
+     "l": 59
+    }
+   ],
+   "caps": [],
+   "loc": 72,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 5,
+   "size": 11.75
+  },
+  {
+   "id": "lib.engine.stockfish.stockfish_engine",
+   "label": "stockfish_engine.dart",
+   "file": "lib/engine/stockfish/stockfish_engine.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:openeval/data/services/stockfish_service.dart",
+    "package:openeval/engine/evaluator/eval_score.dart",
+    "dart:async"
+   ],
+   "externals": [
+    "dart:async"
+   ],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "StockfishEngine",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "initialize",
+     "k": "func",
+     "l": 12
+    },
+    {
+     "n": "getBestMove",
+     "k": "func",
+     "l": 31
+    },
+    {
+     "n": "stopAnalysis",
+     "k": "func",
+     "l": 35
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 40
+    }
+   ],
+   "caps": [],
+   "loc": 45,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 5,
+   "size": 11.75
+  },
+  {
+   "id": "lib.features.bot_play.controllers.bot_controller",
+   "label": "bot_controller.dart",
+   "file": "lib/features/bot_play/controllers/bot_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:openeval/data/services/stockfish_service.dart",
+    "package:openeval/engine/stockfish/stockfish_engine.dart",
+    "package:openeval/engine/stockfish/stockfish_config.dart"
+   ],
+   "externals": [],
+   "symbols": 6,
+   "defs": [
+    {
+     "n": "BotController",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "setElo",
+     "k": "func",
+     "l": 19
+    },
+    {
+     "n": "startGame",
+     "k": "func",
+     "l": 24
+    },
+    {
+     "n": "getMove",
+     "k": "func",
+     "l": 32
+    },
+    {
+     "n": "stopGame",
+     "k": "func",
+     "l": 36
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 44
+    }
+   ],
+   "caps": [],
+   "loc": 49,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 5,
+   "size": 12.0
+  },
+  {
+   "id": "lib.features.game_importer.controllers.game_importer_controller",
+   "label": "game_importer_controller.dart",
+   "file": "lib/features/game_importer/controllers/game_importer_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:openeval/data/repositories/game_repository.dart",
+    "package:openeval/data/models/pgn_game_model.dart",
+    "package:openeval/core/utils/validators.dart",
+    "dart:async"
+   ],
+   "externals": [
+    "dart:async"
+   ],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "GameImporterController",
+     "k": "class",
+     "l": 6
+    },
+    {
+     "n": "setUrl",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "importGame",
+     "k": "func",
+     "l": 28
+    },
+    {
+     "n": "reset",
+     "k": "func",
+     "l": 59
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 70
+    }
+   ],
+   "caps": [],
+   "loc": 75,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 5,
+   "size": 11.75
+  },
+  {
+   "id": "lib.core.constants.app_constants",
+   "label": "app_constants.dart",
+   "file": "lib/core/constants/app_constants.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "AppConstants",
+     "k": "class",
+     "l": 1
+    }
+   ],
+   "caps": [],
+   "loc": 21,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 4,
+   "size": 9.85
+  },
+  {
+   "id": "lib.core.theme.app_theme",
+   "label": "app_theme.dart",
+   "file": "lib/core/theme/app_theme.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/colors.dart",
+    "package:openeval/core/theme/board_themes/board_theme.dart",
+    "package:openeval/core/theme/piece_sets/piece_set.dart"
+   ],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "AppTheme",
+     "k": "class",
+     "l": 5
+    }
+   ],
+   "caps": [],
+   "loc": 51,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 4,
+   "size": 9.85
+  },
+  {
+   "id": "lib.data.repositories.game_repository",
+   "label": "game_repository.dart",
+   "file": "lib/data/repositories/game_repository.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:shared_preferences/shared_preferences.dart",
+    "package:openeval/data/models/game_model.dart",
+    "package:openeval/data/models/pgn_game_model.dart",
+    "package:openeval/data/services/api_manager.dart",
+    "dart:convert"
+   ],
+   "externals": [
+    "dart:convert"
+   ],
+   "symbols": 6,
+   "defs": [
+    {
+     "n": "GameRepository",
+     "k": "class",
+     "l": 6
+    },
+    {
+     "n": "fetchGameByUrl",
+     "k": "func",
+     "l": 12
+    },
+    {
+     "n": "getSavedGames",
+     "k": "func",
+     "l": 16
+    },
+    {
+     "n": "saveGame",
+     "k": "func",
+     "l": 24
+    },
+    {
+     "n": "deleteGame",
+     "k": "func",
+     "l": 31
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 38
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 4,
+   "size": 11.1
+  },
+  {
+   "id": "lib.features.png_analysis.controllers.png_analysis_controller",
+   "label": "png_analysis_controller.dart",
+   "file": "lib/features/png_analysis/controllers/png_analysis_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:openeval/data/services/stockfish_service.dart",
+    "package:openeval/engine/stockfish/stockfish_engine.dart",
+    "dart:async"
+   ],
+   "externals": [
+    "dart:async"
+   ],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "PngAnalysisController",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "setImagePath",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "analyzePngImage",
+     "k": "func",
+     "l": 27
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 55
+    }
+   ],
+   "caps": [],
+   "loc": 60,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 4,
+   "size": 10.6
+  },
+  {
+   "id": "lib.features.settings.controllers.settings_controller",
+   "label": "settings_controller.dart",
+   "file": "lib/features/settings/controllers/settings_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:shared_preferences/shared_preferences.dart",
+    "package:openeval/core/theme/board_themes/board_theme.dart",
+    "package:openeval/core/theme/piece_sets/piece_set.dart"
+   ],
+   "externals": [],
+   "symbols": 7,
+   "defs": [
+    {
+     "n": "SettingsController",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "setBoardTheme",
+     "k": "func",
+     "l": 16
+    },
+    {
+     "n": "setPieceSet",
+     "k": "func",
+     "l": 21
+    },
+    {
+     "n": "toggleSound",
+     "k": "func",
+     "l": 26
+    },
+    {
+     "n": "toggleAnimations",
+     "k": "func",
+     "l": 31
+    },
+    {
+     "n": "loadSettings",
+     "k": "func",
+     "l": 36
+    },
+    {
+     "n": "saveSettings",
+     "k": "func",
+     "l": 40
+    }
+   ],
+   "caps": [],
+   "loc": 47,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 4,
+   "size": 11.35
+  },
+  {
+   "id": "lib.core.constants.colors",
+   "label": "colors.dart",
+   "file": "lib/core/constants/colors.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "AppColors",
+     "k": "class",
+     "l": 2
+    }
+   ],
+   "caps": [],
+   "loc": 25,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 3,
+   "size": 8.95
+  },
+  {
+   "id": "lib.core.theme.board_themes.board_theme",
+   "label": "board_theme.dart",
+   "file": "lib/core/theme/board_themes/board_theme.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "BoardTheme",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "getAllThemes",
+     "k": "func",
+     "l": 17
+    }
+   ],
+   "caps": [],
+   "loc": 53,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 3,
+   "size": 9.2
+  },
+  {
+   "id": "lib.core.theme.piece_sets.piece_set",
+   "label": "piece_set.dart",
+   "file": "lib/core/theme/piece_sets/piece_set.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "PieceSet",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "defaultSymbols",
+     "k": "func",
+     "l": 15
+    },
+    {
+     "n": "crystalSymbols",
+     "k": "func",
+     "l": 24
+    },
+    {
+     "n": "getAllSets",
+     "k": "func",
+     "l": 33
+    }
+   ],
+   "caps": [],
+   "loc": 51,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 3,
+   "size": 9.7
+  },
+  {
+   "id": "lib.data.models.pgn_game_model",
+   "label": "pgn_game_model.dart",
+   "file": "lib/data/models/pgn_game_model.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "PgnGameModel",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "toJson",
+     "k": "func",
+     "l": 39
+    },
+    {
+     "n": "ParsedPgn",
+     "k": "class",
+     "l": 52
+    }
+   ],
+   "caps": [],
+   "loc": 90,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 3,
+   "size": 9.45
+  },
+  {
+   "id": "lib.features.game_importer.screens.game_importer_screen",
+   "label": "game_importer_screen.dart",
+   "file": "lib/features/game_importer/screens/game_importer_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "../controllers/game_importer_controller.dart",
+    "../widgets/url_input_widget.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "GameImporterScreen",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 10
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 51
+    }
+   ],
+   "caps": [],
+   "loc": 66,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 3,
+   "size": 9.45
+  },
+  {
+   "id": "lib.core.theme.board_themes.board_theme_provider",
+   "label": "board_theme_provider.dart",
+   "file": "lib/core/theme/board_themes/board_theme_provider.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "board_theme.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "BoardThemeProvider",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "setTheme",
+     "k": "func",
+     "l": 9
+    }
+   ],
+   "caps": [],
+   "loc": 15,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.3
+  },
+  {
+   "id": "lib.core.theme.piece_sets.piece_set_provider",
+   "label": "piece_set_provider.dart",
+   "file": "lib/core/theme/piece_sets/piece_set_provider.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "piece_set.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "PieceSetProvider",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "setSet",
+     "k": "func",
+     "l": 9
+    }
+   ],
+   "caps": [],
+   "loc": 15,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.3
+  },
+  {
+   "id": "lib.data.repositories.analysis_repository",
+   "label": "analysis_repository.dart",
+   "file": "lib/data/repositories/analysis_repository.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:shared_preferences/shared_preferences.dart",
+    "package:openeval/data/models/move_analysis_model.dart",
+    "dart:convert"
+   ],
+   "externals": [
+    "dart:convert"
+   ],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "AnalysisRepository",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "getSavedAnalyses",
+     "k": "func",
+     "l": 7
+    },
+    {
+     "n": "saveAnalysis",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "clearAnalyses",
+     "k": "func",
+     "l": 37
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.8
+  },
+  {
+   "id": "lib.data.services.api_manager",
+   "label": "api_manager.dart",
+   "file": "lib/data/services/api_manager.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:http/http.dart",
+    "package:openeval/data/models/pgn_game_model.dart",
+    "dart:convert"
+   ],
+   "externals": [
+    "dart:convert"
+   ],
+   "symbols": 7,
+   "defs": [
+    {
+     "n": "ApiManager",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "fetchGameByUrl",
+     "k": "func",
+     "l": 10
+    },
+    {
+     "n": "fetchGameById",
+     "k": "func",
+     "l": 16
+    },
+    {
+     "n": "fetchPgn",
+     "k": "func",
+     "l": 25
+    },
+    {
+     "n": "getGameMetadata",
+     "k": "func",
+     "l": 33
+    },
+    {
+     "n": "_extractGameId",
+     "k": "func",
+     "l": 41
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 55
+    }
+   ],
+   "caps": [],
+   "loc": 60,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 9.55
+  },
+  {
+   "id": "lib.features.analysis.screens.analysis_screen",
+   "label": "analysis_screen.dart",
+   "file": "lib/features/analysis/screens/analysis_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "../controllers/analysis_controller.dart",
+    "../widgets/evaluation_bar.dart",
+    "../widgets/move_list_widget.dart",
+    "../widgets/precision_graph.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "AnalysisScreen",
+     "k": "class",
+     "l": 7
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 12
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 13
+    }
+   ],
+   "caps": [],
+   "loc": 41,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.55
+  },
+  {
+   "id": "lib.features.analysis.widgets.move_list_widget",
+   "label": "move_list_widget.dart",
+   "file": "lib/features/analysis/widgets/move_list_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/data/models/move_analysis_model.dart",
+    "package:openeval/engine/evaluator/eval_score.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "MoveListWidget",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "Expanded",
+     "k": "func",
+     "l": 12
+    }
+   ],
+   "caps": [],
+   "loc": 36,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.55
+  },
+  {
+   "id": "lib.features.bot_play.screens.bot_play_screen",
+   "label": "bot_play_screen.dart",
+   "file": "lib/features/bot_play/screens/bot_play_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "../controllers/bot_controller.dart",
+    "../widgets/elo_slider.dart"
+   ],
+   "externals": [],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "BotPlayScreen",
+     "k": "class",
+     "l": 5
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 10
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "Padding",
+     "k": "func",
+     "l": 16
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 25
+    }
+   ],
+   "caps": [],
+   "loc": 44,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 9.05
+  },
+  {
+   "id": "lib.features.local_multiplayer.screens.local_mp_screen",
+   "label": "local_mp_screen.dart",
+   "file": "lib/features/local_multiplayer/screens/local_mp_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/widgets/board_rotation_widget.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "LocalMultiplayerScreen",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 8
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 9
+    },
+    {
+     "n": "IconButton",
+     "k": "func",
+     "l": 18
+    }
+   ],
+   "caps": [],
+   "loc": 28,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.8
+  },
+  {
+   "id": "lib.features.png_analysis.screens.png_analysis_screen",
+   "label": "png_analysis_screen.dart",
+   "file": "lib/features/png_analysis/screens/png_analysis_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:provider/provider.dart",
+    "../controllers/png_analysis_controller.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "PngAnalysisScreen",
+     "k": "class",
+     "l": 4
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 9
+    },
+    {
+     "n": "Scaffold",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "SizedBox",
+     "k": "func",
+     "l": 40
+    }
+   ],
+   "caps": [],
+   "loc": 71,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.8
+  },
+  {
+   "id": "lib.features.settings.screens.settings_screen",
+   "label": "settings_screen.dart",
+   "file": "lib/features/settings/screens/settings_screen.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/features/settings/controllers/settings_controller.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "SettingsScreen",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 8
+    }
+   ],
+   "caps": [],
+   "loc": 47,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 2,
+   "size": 8.3
+  },
+  {
+   "id": "lib.main",
+   "label": "main.dart",
+   "file": "lib/main.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:flutter/services.dart",
+    "package:openeval/app.dart",
+    "package:openeval/data/services/stockfish_service.dart"
+   ],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "main",
+     "k": "func",
+     "l": 5
+    }
+   ],
+   "caps": [],
+   "loc": 21,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": true,
+   "changed": false,
+   "deg": 2,
+   "size": 8.05
+  },
+  {
+   "id": "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "label": "MainActivity.kt",
+   "file": "android/app/src/main/kotlin/com/example/openeval/MainActivity.kt",
+   "lang": "kotlin",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [
+    "io.flutter.embedding.android.FlutterActivity",
+    "io.flutter.embedding.engine.FlutterEngine",
+    "io.flutter.plugin.common.MethodChannel",
+    "com.example.openeval.stockfish.StockfishPlugin"
+   ],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "MainActivity",
+     "k": "class",
+     "l": 7
+    }
+   ],
+   "caps": [],
+   "loc": 72,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": true,
+   "changed": false,
+   "deg": 1,
+   "size": 7.15
+  },
+  {
+   "id": "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "label": "StockfishPlugin.kt",
+   "file": "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt",
+   "lang": "kotlin",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [
+    "android.os.Handler",
+    "android.os.Looper",
+    "java.io.BufferedReader",
+    "java.io.BufferedWriter",
+    "java.io.File",
+    "java.io.FileOutputStream",
+    "java.io.InputStreamReader",
+    "java.io.OutputStreamWriter",
+    "java.util.concurrent.Executors"
+   ],
+   "externals": [
+    "java.io.BufferedReader",
+    "java.io.BufferedWriter",
+    "java.io.File",
+    "java.io.FileOutputStream",
+    "java.io.InputStreamReader",
+    "java.io.OutputStreamWriter",
+    "java.util.concurrent.Executors"
+   ],
+   "symbols": 13,
+   "defs": [
+    {
+     "n": "StockfishPlugin",
+     "k": "class",
+     "l": 12
+    },
+    {
+     "n": "initialize",
+     "k": "func",
+     "l": 23
+    },
+    {
+     "n": "configure",
+     "k": "func",
+     "l": 36
+    },
+    {
+     "n": "setPosition",
+     "k": "func",
+     "l": 53
+    },
+    {
+     "n": "go",
+     "k": "func",
+     "l": 69
+    },
+    {
+     "n": "getBestMove",
+     "k": "func",
+     "l": 118
+    },
+    {
+     "n": "stop",
+     "k": "func",
+     "l": 150
+    },
+    {
+     "n": "dispose",
+     "k": "func",
+     "l": 158
+    },
+    {
+     "n": "copyStockfishBinary",
+     "k": "func",
+     "l": 171
+    },
+    {
+     "n": "startStockfish",
+     "k": "func",
+     "l": 186
+    },
+    {
+     "n": "sendCommand",
+     "k": "func",
+     "l": 207
+    },
+    {
+     "n": "parseInfoLine",
+     "k": "func",
+     "l": 220
+    },
+    {
+     "n": "calculateSkill",
+     "k": "func",
+     "l": 248
+    }
+   ],
+   "caps": [],
+   "loc": 253,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": true,
+   "deg": 1,
+   "size": 10.15
+  },
+  {
+   "id": "lib.core.utils.validators",
+   "label": "validators.dart",
+   "file": "lib/core/utils/validators.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "dart:core"
+   ],
+   "externals": [
+    "dart:core"
+   ],
+   "symbols": 8,
+   "defs": [
+    {
+     "n": "Validators",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "isValidChessComUrl",
+     "k": "func",
+     "l": 4
+    },
+    {
+     "n": "isValidPgn",
+     "k": "func",
+     "l": 13
+    },
+    {
+     "n": "isValidElo",
+     "k": "func",
+     "l": 18
+    },
+    {
+     "n": "isValidDepth",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "validateUrl",
+     "k": "func",
+     "l": 26
+    },
+    {
+     "n": "validateElo",
+     "k": "func",
+     "l": 32
+    },
+    {
+     "n": "validateDepth",
+     "k": "func",
+     "l": 37
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 8.9
+  },
+  {
+   "id": "lib.data.models.game_model",
+   "label": "game_model.dart",
+   "file": "lib/data/models/game_model.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "GameModel",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "GameModel",
+     "k": "func",
+     "l": 31
+    },
+    {
+     "n": "toJson",
+     "k": "func",
+     "l": 48
+    },
+    {
+     "n": "MoveData",
+     "k": "class",
+     "l": 63
+    },
+    {
+     "n": "toJson",
+     "k": "func",
+     "l": 76
+    }
+   ],
+   "caps": [],
+   "loc": 93,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 8.15
+  },
+  {
+   "id": "lib.engine.evaluator.evaluator",
+   "label": "evaluator.dart",
+   "file": "lib/engine/evaluator/evaluator.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:openeval/engine/evaluator/eval_score.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "Evaluator",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "evaluateMoveSequence",
+     "k": "func",
+     "l": 4
+    },
+    {
+     "n": "calculatePrecision",
+     "k": "func",
+     "l": 7
+    },
+    {
+     "n": "generatePrecisionChart",
+     "k": "func",
+     "l": 18
+    }
+   ],
+   "caps": [],
+   "loc": 33,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.9
+  },
+  {
+   "id": "lib.engine.stockfish.stockfish_config",
+   "label": "stockfish_config.dart",
+   "file": "lib/engine/stockfish/stockfish_config.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "StockfishConfig",
+     "k": "class",
+     "l": 1
+    }
+   ],
+   "caps": [],
+   "loc": 13,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.15
+  },
+  {
+   "id": "lib.features.analysis.models.analysis_result",
+   "label": "analysis_result.dart",
+   "file": "lib/features/analysis/models/analysis_result.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:openeval/data/models/move_analysis_model.dart"
+   ],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "AnalysisResult",
+     "k": "class",
+     "l": 2
+    }
+   ],
+   "caps": [],
+   "loc": 30,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.15
+  },
+  {
+   "id": "lib.features.bot_play.widgets.elo_slider",
+   "label": "elo_slider.dart",
+   "file": "lib/features/bot_play/widgets/elo_slider.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/app_constants.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "EloSlider",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "Card",
+     "k": "func",
+     "l": 12
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.65
+  },
+  {
+   "id": "lib.features.game_importer.widgets.url_input_widget",
+   "label": "url_input_widget.dart",
+   "file": "lib/features/game_importer/widgets/url_input_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "UrlInputWidget",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "createState",
+     "k": "func",
+     "l": 20
+    },
+    {
+     "n": "_UrlInputWidgetState",
+     "k": "class",
+     "l": 22
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 25
+    }
+   ],
+   "caps": [],
+   "loc": 55,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.9
+  },
+  {
+   "id": "lib.features.local_multiplayer.widgets.board_rotation_widget",
+   "label": "board_rotation_widget.dart",
+   "file": "lib/features/local_multiplayer/widgets/board_rotation_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:flutter/services.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "BoardRotationWidget",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "createState",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "_BoardRotationWidgetState",
+     "k": "class",
+     "l": 13
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 16
+    }
+   ],
+   "caps": [],
+   "loc": 23,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.9
+  },
+  {
+   "id": "lib.widgets.app_bar_widget",
+   "label": "app_bar_widget.dart",
+   "file": "lib/widgets/app_bar_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/colors.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "AppBarWidget",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 11
+    }
+   ],
+   "caps": [],
+   "loc": 24,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.4
+  },
+  {
+   "id": "lib.widgets.elo_slider",
+   "label": "elo_slider.dart",
+   "file": "lib/widgets/elo_slider.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:openeval/core/constants/app_constants.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "EloSlider",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "Card",
+     "k": "func",
+     "l": 12
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 1,
+   "size": 7.65
+  },
+  {
+   "id": "test.widget_test",
+   "label": "widget_test.dart",
+   "file": "test/widget_test.dart",
+   "lang": "dart",
+   "mod": "test",
+   "color": "#34d399",
+   "imports": [
+    "package:flutter_test/flutter_test.dart",
+    "package:openeval/app.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "main",
+     "k": "func",
+     "l": 3
+    },
+    {
+     "n": "test",
+     "k": "func",
+     "l": 5
+    }
+   ],
+   "caps": [],
+   "loc": 9,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": true,
+   "changed": false,
+   "deg": 1,
+   "size": 7.4
+  },
+  {
+   "id": "android.app.build.gradle",
+   "label": "build.gradle.kts",
+   "file": "android/app/build.gradle.kts",
+   "lang": "kotlin",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [],
+   "externals": [],
+   "symbols": 0,
+   "defs": [],
+   "caps": [],
+   "loc": 46,
+   "todo_n": 2,
+   "todo_ex": [
+    "TODO:L18 Specify your own unique Application ID (https://developer.android.com/studio/bui",
+    "TODO:L30 Add your own signing config for the release build."
+   ],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.0
+  },
+  {
+   "id": "android.app.src.main.java.io.flutter.plugins.GeneratedPluginRegistrant",
+   "label": "GeneratedPluginRegistrant.java",
+   "file": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+   "lang": "java",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [
+    "androidx.annotation.Keep",
+    "androidx.annotation.NonNull",
+    "io.flutter.Log",
+    "io.flutter.embedding.engine.FlutterEngine"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "GeneratedPluginRegistrant",
+     "k": "class",
+     "l": 15
+    },
+    {
+     "n": "registerWith",
+     "k": "func",
+     "l": 17
+    }
+   ],
+   "caps": [],
+   "loc": 40,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "android.build.gradle",
+   "label": "build.gradle.kts",
+   "file": "android/build.gradle.kts",
+   "lang": "kotlin",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [],
+   "externals": [],
+   "symbols": 0,
+   "defs": [],
+   "caps": [],
+   "loc": 25,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.0
+  },
+  {
+   "id": "android.settings.gradle",
+   "label": "settings.gradle.kts",
+   "file": "android/settings.gradle.kts",
+   "lang": "kotlin",
+   "mod": "android",
+   "color": "#22d3ee",
+   "imports": [],
+   "externals": [],
+   "symbols": 0,
+   "defs": [],
+   "caps": [],
+   "loc": 27,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.0
+  },
+  {
+   "id": "lib.core.constants.sizes",
+   "label": "sizes.dart",
+   "file": "lib/core/constants/sizes.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [],
+   "externals": [],
+   "symbols": 1,
+   "defs": [
+    {
+     "n": "AppSizes",
+     "k": "class",
+     "l": 1
+    }
+   ],
+   "caps": [],
+   "loc": 16,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.25
+  },
+  {
+   "id": "lib.core.utils.converter",
+   "label": "converter.dart",
+   "file": "lib/core/utils/converter.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:intl/intl.dart"
+   ],
+   "externals": [],
+   "symbols": 6,
+   "defs": [
+    {
+     "n": "Converter",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "formatCentipawns",
+     "k": "func",
+     "l": 4
+    },
+    {
+     "n": "formatElo",
+     "k": "func",
+     "l": 8
+    },
+    {
+     "n": "formatDate",
+     "k": "func",
+     "l": 12
+    },
+    {
+     "n": "formatTime",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "generateGameId",
+     "k": "func",
+     "l": 28
+    }
+   ],
+   "caps": [],
+   "loc": 33,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 7.5
+  },
+  {
+   "id": "lib.engine.uci.uci_command",
+   "label": "uci_command.dart",
+   "file": "lib/engine/uci/uci_command.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [],
+   "externals": [],
+   "symbols": 10,
+   "defs": [
+    {
+     "n": "UciCommand",
+     "k": "class",
+     "l": 1
+    },
+    {
+     "n": "uciNewGameCommand",
+     "k": "func",
+     "l": 23
+    },
+    {
+     "n": "isReadyCommand",
+     "k": "func",
+     "l": 25
+    },
+    {
+     "n": "uciInitCommand",
+     "k": "func",
+     "l": 26
+    },
+    {
+     "n": "quitCommand",
+     "k": "func",
+     "l": 27
+    },
+    {
+     "n": "depthCommand",
+     "k": "func",
+     "l": 44
+    },
+    {
+     "n": "infiniteCommand",
+     "k": "func",
+     "l": 47
+    },
+    {
+     "n": "eloCommand",
+     "k": "func",
+     "l": 50
+    },
+    {
+     "n": "skillCommand",
+     "k": "func",
+     "l": 55
+    },
+    {
+     "n": "toString",
+     "k": "func",
+     "l": 62
+    }
+   ],
+   "caps": [],
+   "loc": 68,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 8.5
+  },
+  {
+   "id": "lib.engine.uci.uci_parser",
+   "label": "uci_parser.dart",
+   "file": "lib/engine/uci/uci_parser.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "UciParser",
+     "k": "class",
+     "l": 1
+    },
+    {
+     "n": "parseInfoLine",
+     "k": "func",
+     "l": 2
+    },
+    {
+     "n": "parseBestMove",
+     "k": "func",
+     "l": 44
+    },
+    {
+     "n": "parsePonderLine",
+     "k": "func",
+     "l": 50
+    }
+   ],
+   "caps": [],
+   "loc": 57,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 7.0
+  },
+  {
+   "id": "lib.features.analysis.widgets.evaluation_bar",
+   "label": "evaluation_bar.dart",
+   "file": "lib/features/analysis/widgets/evaluation_bar.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "EvaluationBar",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 9
+    }
+   ],
+   "caps": [],
+   "loc": 48,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "lib.features.analysis.widgets.precision_graph",
+   "label": "precision_graph.dart",
+   "file": "lib/features/analysis/widgets/precision_graph.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:fl_chart/fl_chart.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "PrecisionGraph",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 8
+    }
+   ],
+   "caps": [],
+   "loc": 15,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "lib.features.local_multiplayer.controllers.local_mp_controller",
+   "label": "local_mp_controller.dart",
+   "file": "lib/features/local_multiplayer/controllers/local_mp_controller.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/foundation.dart",
+    "package:uuid/uuid.dart"
+   ],
+   "externals": [],
+   "symbols": 5,
+   "defs": [
+    {
+     "n": "LocalMpController",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "makeMove",
+     "k": "func",
+     "l": 16
+    },
+    {
+     "n": "rotateBoard",
+     "k": "func",
+     "l": 22
+    },
+    {
+     "n": "resetGame",
+     "k": "func",
+     "l": 27
+    },
+    {
+     "n": "exportPgn",
+     "k": "func",
+     "l": 34
+    }
+   ],
+   "caps": [],
+   "loc": 52,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 7.25
+  },
+  {
+   "id": "lib.widgets.board_rotation_widget",
+   "label": "board_rotation_widget.dart",
+   "file": "lib/widgets/board_rotation_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart",
+    "package:flutter/services.dart"
+   ],
+   "externals": [],
+   "symbols": 4,
+   "defs": [
+    {
+     "n": "BoardRotationWidget",
+     "k": "class",
+     "l": 3
+    },
+    {
+     "n": "createState",
+     "k": "func",
+     "l": 11
+    },
+    {
+     "n": "_BoardRotationWidgetState",
+     "k": "class",
+     "l": 13
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 16
+    }
+   ],
+   "caps": [],
+   "loc": 23,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 7.0
+  },
+  {
+   "id": "lib.widgets.chess_board_widget",
+   "label": "chess_board_widget.dart",
+   "file": "lib/widgets/chess_board_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "ChessBoardWidget",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 16
+    }
+   ],
+   "caps": [],
+   "loc": 43,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "lib.widgets.evaluation_bar",
+   "label": "evaluation_bar.dart",
+   "file": "lib/widgets/evaluation_bar.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "EvaluationBar",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 7
+    }
+   ],
+   "caps": [],
+   "loc": 30,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "lib.widgets.loading_widget",
+   "label": "loading_widget.dart",
+   "file": "lib/widgets/loading_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "LoadingWidget",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 7
+    }
+   ],
+   "caps": [],
+   "loc": 20,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  },
+  {
+   "id": "lib.widgets.move_list_widget",
+   "label": "move_list_widget.dart",
+   "file": "lib/widgets/move_list_widget.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 3,
+   "defs": [
+    {
+     "n": "MoveListWidget",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 7
+    },
+    {
+     "n": "Expanded",
+     "k": "func",
+     "l": 8
+    }
+   ],
+   "caps": [],
+   "loc": 22,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.75
+  },
+  {
+   "id": "lib.widgets.precision_graph",
+   "label": "precision_graph.dart",
+   "file": "lib/widgets/precision_graph.dart",
+   "lang": "dart",
+   "mod": "lib",
+   "color": "#f472b6",
+   "imports": [
+    "package:flutter/material.dart"
+   ],
+   "externals": [],
+   "symbols": 2,
+   "defs": [
+    {
+     "n": "PrecisionGraph",
+     "k": "class",
+     "l": 2
+    },
+    {
+     "n": "build",
+     "k": "func",
+     "l": 7
+    }
+   ],
+   "caps": [],
+   "loc": 26,
+   "todo_n": 0,
+   "todo_ex": [],
+   "entry": false,
+   "changed": false,
+   "deg": 0,
+   "size": 6.5
+  }
+ ],
+ "links": [
+  [
+   "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin"
+  ],
+  [
+   "lib.app",
+   "lib.core.theme.app_theme"
+  ],
+  [
+   "lib.app",
+   "lib.core.theme.board_themes.board_theme_provider"
+  ],
+  [
+   "lib.app",
+   "lib.core.theme.piece_sets.piece_set_provider"
+  ],
+  [
+   "lib.app",
+   "lib.features.game_importer.screens.game_importer_screen"
+  ],
+  [
+   "lib.app",
+   "lib.features.game_importer.controllers.game_importer_controller"
+  ],
+  [
+   "lib.app",
+   "lib.features.analysis.screens.analysis_screen"
+  ],
+  [
+   "lib.app",
+   "lib.features.analysis.controllers.analysis_controller"
+  ],
+  [
+   "lib.app",
+   "lib.features.bot_play.screens.bot_play_screen"
+  ],
+  [
+   "lib.app",
+   "lib.features.bot_play.controllers.bot_controller"
+  ],
+  [
+   "lib.app",
+   "lib.features.local_multiplayer.screens.local_mp_screen"
+  ],
+  [
+   "lib.app",
+   "lib.features.settings.controllers.settings_controller"
+  ],
+  [
+   "lib.app",
+   "lib.features.settings.screens.settings_screen"
+  ],
+  [
+   "lib.app",
+   "lib.features.png_analysis.controllers.png_analysis_controller"
+  ],
+  [
+   "lib.app",
+   "lib.features.png_analysis.screens.png_analysis_screen"
+  ],
+  [
+   "lib.core.theme.app_theme",
+   "lib.core.constants.colors"
+  ],
+  [
+   "lib.core.theme.app_theme",
+   "lib.core.theme.board_themes.board_theme"
+  ],
+  [
+   "lib.core.theme.app_theme",
+   "lib.core.theme.piece_sets.piece_set"
+  ],
+  [
+   "lib.core.theme.board_themes.board_theme_provider",
+   "lib.core.theme.board_themes.board_theme"
+  ],
+  [
+   "lib.core.theme.piece_sets.piece_set_provider",
+   "lib.core.theme.piece_sets.piece_set"
+  ],
+  [
+   "lib.data.models.move_analysis_model",
+   "lib.core.constants.app_constants"
+  ],
+  [
+   "lib.data.models.move_analysis_model",
+   "lib.core.constants.colors"
+  ],
+  [
+   "lib.data.repositories.analysis_repository",
+   "lib.data.models.move_analysis_model"
+  ],
+  [
+   "lib.data.repositories.game_repository",
+   "lib.data.models.game_model"
+  ],
+  [
+   "lib.data.repositories.game_repository",
+   "lib.data.models.pgn_game_model"
+  ],
+  [
+   "lib.data.repositories.game_repository",
+   "lib.data.services.api_manager"
+  ],
+  [
+   "lib.data.services.api_manager",
+   "lib.data.models.pgn_game_model"
+  ],
+  [
+   "lib.engine.evaluator.eval_score",
+   "lib.core.constants.app_constants"
+  ],
+  [
+   "lib.engine.evaluator.evaluator",
+   "lib.engine.evaluator.eval_score"
+  ],
+  [
+   "lib.engine.stockfish.stockfish_engine",
+   "lib.data.services.stockfish_service"
+  ],
+  [
+   "lib.engine.stockfish.stockfish_engine",
+   "lib.engine.evaluator.eval_score"
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.services.stockfish_service"
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.engine.stockfish.stockfish_engine"
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.repositories.analysis_repository"
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.models.move_analysis_model"
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.engine.evaluator.eval_score"
+  ],
+  [
+   "lib.features.analysis.models.analysis_result",
+   "lib.data.models.move_analysis_model"
+  ],
+  [
+   "lib.features.analysis.screens.analysis_screen",
+   "lib.features.analysis.controllers.analysis_controller"
+  ],
+  [
+   "lib.features.analysis.widgets.move_list_widget",
+   "lib.data.models.move_analysis_model"
+  ],
+  [
+   "lib.features.analysis.widgets.move_list_widget",
+   "lib.engine.evaluator.eval_score"
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "lib.data.services.stockfish_service"
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "lib.engine.stockfish.stockfish_engine"
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "lib.engine.stockfish.stockfish_config"
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.features.bot_play.controllers.bot_controller"
+  ],
+  [
+   "lib.features.bot_play.widgets.elo_slider",
+   "lib.core.constants.app_constants"
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.data.repositories.game_repository"
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.data.models.pgn_game_model"
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.core.utils.validators"
+  ],
+  [
+   "lib.features.game_importer.screens.game_importer_screen",
+   "lib.features.game_importer.controllers.game_importer_controller"
+  ],
+  [
+   "lib.features.game_importer.screens.game_importer_screen",
+   "lib.features.game_importer.widgets.url_input_widget"
+  ],
+  [
+   "lib.features.local_multiplayer.screens.local_mp_screen",
+   "lib.features.local_multiplayer.widgets.board_rotation_widget"
+  ],
+  [
+   "lib.features.png_analysis.controllers.png_analysis_controller",
+   "lib.data.services.stockfish_service"
+  ],
+  [
+   "lib.features.png_analysis.controllers.png_analysis_controller",
+   "lib.engine.stockfish.stockfish_engine"
+  ],
+  [
+   "lib.features.png_analysis.screens.png_analysis_screen",
+   "lib.features.png_analysis.controllers.png_analysis_controller"
+  ],
+  [
+   "lib.features.settings.controllers.settings_controller",
+   "lib.core.theme.board_themes.board_theme"
+  ],
+  [
+   "lib.features.settings.controllers.settings_controller",
+   "lib.core.theme.piece_sets.piece_set"
+  ],
+  [
+   "lib.features.settings.screens.settings_screen",
+   "lib.features.settings.controllers.settings_controller"
+  ],
+  [
+   "lib.main",
+   "lib.app"
+  ],
+  [
+   "lib.main",
+   "lib.data.services.stockfish_service"
+  ],
+  [
+   "lib.widgets.app_bar_widget",
+   "lib.core.constants.colors"
+  ],
+  [
+   "lib.widgets.elo_slider",
+   "lib.core.constants.app_constants"
+  ],
+  [
+   "test.widget_test",
+   "lib.app"
+  ]
+ ],
+ "call_edges": [
+  [
+   "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "StockfishPlugin",
+   21
+  ],
+  [
+   "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "configure",
+   34
+  ],
+  [
+   "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "setPosition",
+   41
+  ],
+  [
+   "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "go",
+   48
+  ],
+  [
+   "lib.app",
+   "lib.core.theme.board_themes.board_theme_provider",
+   "BoardThemeProvider",
+   25
+  ],
+  [
+   "lib.app",
+   "lib.core.theme.piece_sets.piece_set_provider",
+   "PieceSetProvider",
+   26
+  ],
+  [
+   "lib.app",
+   "lib.features.settings.controllers.settings_controller",
+   "SettingsController",
+   27
+  ],
+  [
+   "lib.app",
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "GameImporterController",
+   28
+  ],
+  [
+   "lib.app",
+   "lib.features.analysis.controllers.analysis_controller",
+   "AnalysisController",
+   29
+  ],
+  [
+   "lib.app",
+   "lib.features.bot_play.controllers.bot_controller",
+   "BotController",
+   30
+  ],
+  [
+   "lib.app",
+   "lib.features.png_analysis.controllers.png_analysis_controller",
+   "PngAnalysisController",
+   31
+  ],
+  [
+   "lib.app",
+   "lib.features.game_importer.screens.game_importer_screen",
+   "GameImporterScreen",
+   40
+  ],
+  [
+   "lib.app",
+   "lib.features.analysis.screens.analysis_screen",
+   "AnalysisScreen",
+   41
+  ],
+  [
+   "lib.app",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "BotPlayScreen",
+   42
+  ],
+  [
+   "lib.app",
+   "lib.features.local_multiplayer.screens.local_mp_screen",
+   "LocalMultiplayerScreen",
+   43
+  ],
+  [
+   "lib.app",
+   "lib.features.settings.screens.settings_screen",
+   "SettingsScreen",
+   44
+  ],
+  [
+   "lib.app",
+   "lib.features.png_analysis.screens.png_analysis_screen",
+   "PngAnalysisScreen",
+   45
+  ],
+  [
+   "lib.core.theme.board_themes.board_theme_provider",
+   "lib.core.theme.board_themes.board_theme",
+   "getAllThemes",
+   6
+  ],
+  [
+   "lib.core.theme.piece_sets.piece_set_provider",
+   "lib.core.theme.piece_sets.piece_set",
+   "getAllSets",
+   6
+  ],
+  [
+   "lib.core.utils.converter",
+   "lib.engine.uci.uci_command",
+   "toString",
+   30
+  ],
+  [
+   "lib.data.repositories.analysis_repository",
+   "lib.data.models.move_analysis_model",
+   "MoveAnalysisModel",
+   13
+  ],
+  [
+   "lib.data.repositories.game_repository",
+   "lib.data.services.api_manager",
+   "ApiManager",
+   11
+  ],
+  [
+   "lib.data.services.stockfish_service",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "configure",
+   37
+  ],
+  [
+   "lib.data.services.stockfish_service",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "setPosition",
+   52
+  ],
+  [
+   "lib.engine.stockfish.stockfish_engine",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "configure",
+   17
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.engine.stockfish.stockfish_engine",
+   "StockfishEngine",
+   22
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.repositories.analysis_repository",
+   "AnalysisRepository",
+   23
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "configure",
+   40
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.engine.uci.uci_command",
+   "toString",
+   51
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.models.move_analysis_model",
+   "MoveAnalysisModel",
+   62
+  ],
+  [
+   "lib.features.analysis.controllers.analysis_controller",
+   "lib.data.repositories.analysis_repository",
+   "saveAnalysis",
+   78
+  ],
+  [
+   "lib.features.analysis.screens.analysis_screen",
+   "lib.features.local_multiplayer.screens.local_mp_screen",
+   "IconButton",
+   17
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "lib.engine.stockfish.stockfish_engine",
+   "StockfishEngine",
+   14
+  ],
+  [
+   "lib.features.bot_play.controllers.bot_controller",
+   "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+   "configure",
+   29
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.features.bot_play.controllers.bot_controller",
+   "setElo",
+   23
+  ],
+  [
+   "lib.features.bot_play.screens.bot_play_screen",
+   "lib.features.bot_play.controllers.bot_controller",
+   "startGame",
+   32
+  ],
+  [
+   "lib.features.bot_play.widgets.elo_slider",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "Padding",
+   13
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.data.repositories.game_repository",
+   "GameRepository",
+   15
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.core.utils.validators",
+   "isValidChessComUrl",
+   36
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.data.repositories.game_repository",
+   "saveGame",
+   49
+  ],
+  [
+   "lib.features.game_importer.controllers.game_importer_controller",
+   "lib.engine.uci.uci_command",
+   "toString",
+   52
+  ],
+  [
+   "lib.features.game_importer.screens.game_importer_screen",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "Padding",
+   14
+  ],
+  [
+   "lib.features.game_importer.screens.game_importer_screen",
+   "lib.features.game_importer.widgets.url_input_widget",
+   "UrlInputWidget",
+   29
+  ],
+  [
+   "lib.features.local_multiplayer.controllers.local_mp_controller",
+   "lib.engine.uci.uci_command",
+   "toString",
+   49
+  ],
+  [
+   "lib.features.png_analysis.controllers.png_analysis_controller",
+   "lib.engine.stockfish.stockfish_engine",
+   "StockfishEngine",
+   15
+  ],
+  [
+   "lib.features.png_analysis.screens.png_analysis_screen",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "Padding",
+   13
+  ],
+  [
+   "lib.features.png_analysis.screens.png_analysis_screen",
+   "lib.features.png_analysis.controllers.png_analysis_controller",
+   "analyzePngImage",
+   31
+  ],
+  [
+   "lib.features.settings.controllers.settings_controller",
+   "lib.core.theme.board_themes.board_theme",
+   "getAllThemes",
+   7
+  ],
+  [
+   "lib.features.settings.controllers.settings_controller",
+   "lib.core.theme.piece_sets.piece_set",
+   "getAllSets",
+   8
+  ],
+  [
+   "lib.main",
+   "lib.app",
+   "App",
+   19
+  ],
+  [
+   "lib.widgets.elo_slider",
+   "lib.features.bot_play.screens.bot_play_screen",
+   "Padding",
+   13
+  ],
+  [
+   "test.widget_test",
+   "lib.app",
+   "App",
+   6
+  ]
+ ],
+ "mods": {
+  "android": "#22d3ee",
+  "lib": "#f472b6",
+  "test": "#34d399"
+ },
+ "capabilities": {
+  "network": [
+   "manifest:android/app/src/debug/AndroidManifest.xml[INTERNET]",
+   "manifest:android/app/src/main/AndroidManifest.xml[INTERNET]",
+   "manifest:android/app/src/profile/AndroidManifest.xml[INTERNET]"
+  ]
+ },
+ "manifest_files": [
+  "pubspec.yaml",
+  "android/build.gradle.kts",
+  "android/app/build.gradle.kts",
+  "android/app/src/debug/AndroidManifest.xml",
+  "android/app/src/main/AndroidManifest.xml",
+  "android/app/src/profile/AndroidManifest.xml"
+ ],
+ "risks": {
+  "gods": [
+   {
+    "file": "lib/app.dart",
+    "loc": 138,
+    "symbols": 17,
+    "deg": 16,
+    "score": 4.39
+   }
+  ],
+  "fan_out": [
+   {
+    "file": "lib/app.dart",
+    "n": 14
+   }
+  ],
+  "fan_in": [],
+  "cycles": [],
+  "todos": [
+   {
+    "file": "android/app/build.gradle.kts",
+    "n": 2,
+    "ex": [
+     "TODO:L18 Specify your own unique Application ID (https://developer.android.com/studio/bui",
+     "TODO:L30 Add your own signing config for the release build."
+    ]
+   }
+  ],
+  "todo_total": 2,
+  "entries": [
+   "lib/app.dart",
+   "lib/main.dart",
+   "android/app/src/main/kotlin/com/example/openeval/MainActivity.kt",
+   "test/widget_test.dart"
+  ],
+  "orphans": [
+   "android/app/build.gradle.kts",
+   "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+   "android/build.gradle.kts",
+   "android/settings.gradle.kts",
+   "lib/core/constants/sizes.dart",
+   "lib/core/utils/converter.dart",
+   "lib/engine/uci/uci_command.dart",
+   "lib/engine/uci/uci_parser.dart",
+   "lib/features/analysis/widgets/evaluation_bar.dart",
+   "lib/features/analysis/widgets/precision_graph.dart",
+   "lib/features/local_multiplayer/controllers/local_mp_controller.dart",
+   "lib/widgets/board_rotation_widget.dart",
+   "lib/widgets/chess_board_widget.dart",
+   "lib/widgets/evaluation_bar.dart",
+   "lib/widgets/loading_widget.dart",
+   "lib/widgets/move_list_widget.dart",
+   "lib/widgets/precision_graph.dart"
+  ]
+ },
+ "changed": [
+  ".astos/",
+  "AGENTS.md",
+  "android/app/src/main/assets/stockfish-arm64",
+  "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt",
+  "sf.tar.gz",
+  "stockfish.tar.gz"
+ ],
+ "fs_index": {
+  "android/app/build.gradle.kts": {
+   "m": 1789756536,
+   "s": 1391,
+   "lang": "kotlin",
+   "rec": {
+    "id": "android.app.build.gradle",
+    "rel": "android/app/build.gradle.kts",
+    "lang": "kotlin",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [],
+    "calls": [],
+    "tops": [],
+    "caps": [],
+    "loc": 46,
+    "todos": [
+     {
+      "t": "TODO",
+      "l": 18,
+      "x": "Specify your own unique Application ID (https://developer.android.com/studio/bui"
+     },
+     {
+      "t": "TODO",
+      "l": 30,
+      "x": "Add your own signing config for the release build."
+     }
+    ],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java": {
+   "m": 1789756548,
+   "s": 1493,
+   "lang": "java",
+   "rec": {
+    "id": "android.app.src.main.java.io.flutter.plugins.GeneratedPluginRegistrant",
+    "rel": "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java",
+    "lang": "java",
+    "imports_raw": [
+     "androidx.annotation.Keep",
+     "androidx.annotation.NonNull",
+     "io.flutter.Log",
+     "io.flutter.embedding.engine.FlutterEngine"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "GeneratedPluginRegistrant",
+      "k": "class",
+      "l": 15
+     },
+     {
+      "n": "registerWith",
+      "k": "func",
+      "l": 17
+     }
+    ],
+    "calls": [
+     [
+      "getPlugins",
+      19
+     ],
+     [
+      "add",
+      19
+     ],
+     [
+      "JniPlugin",
+      19
+     ],
+     [
+      "JniFlutterPlugin",
+      24
+     ],
+     [
+      "SharedPreferencesPlugin",
+      29
+     ],
+     [
+      "SqflitePlugin",
+      34
+     ]
+    ],
+    "tops": [
+     "GeneratedPluginRegistrant",
+     "registerWith"
+    ],
+    "caps": [],
+    "loc": 40,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "android/app/src/main/kotlin/com/example/openeval/MainActivity.kt": {
+   "m": 1789764652,
+   "s": 2872,
+   "lang": "kotlin",
+   "rec": {
+    "id": "android.app.src.main.kotlin.com.example.openeval.MainActivity",
+    "rel": "android/app/src/main/kotlin/com/example/openeval/MainActivity.kt",
+    "lang": "kotlin",
+    "imports_raw": [
+     "io.flutter.embedding.android.FlutterActivity",
+     "io.flutter.embedding.engine.FlutterEngine",
+     "io.flutter.plugin.common.MethodChannel",
+     "com.example.openeval.stockfish.StockfishPlugin"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "MainActivity",
+      "k": "class",
+      "l": 7
+     }
+    ],
+    "calls": [
+     [
+      "FlutterActivity",
+      8
+     ],
+     [
+      "configureFlutterEngine",
+      11
+     ],
+     [
+      "MethodChannel",
+      13
+     ],
+     [
+      "when",
+      17
+     ],
+     [
+      "StockfishPlugin",
+      21
+     ],
+     [
+      "initialize",
+      23
+     ],
+     [
+      "success",
+      24
+     ],
+     [
+      "configure",
+      34
+     ],
+     [
+      "emptyList",
+      40
+     ],
+     [
+      "setPosition",
+      41
+     ],
+     [
+      "go",
+      48
+     ],
+     [
+      "getBestMove",
+      54
+     ],
+     [
+      "stop",
+      59
+     ],
+     [
+      "notImplemented",
+      62
+     ],
+     [
+      "onDestroy",
+      67
+     ],
+     [
+      "dispose",
+      68
+     ]
+    ],
+    "tops": [
+     "MainActivity"
+    ],
+    "caps": [],
+    "loc": 72,
+    "todos": [],
+    "entry": true,
+    "pkg": ""
+   }
+  },
+  "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt": {
+   "m": 1797338732,
+   "s": 9605,
+   "lang": "kotlin",
+   "rec": {
+    "id": "android.app.src.main.kotlin.com.example.openeval.stockfish.StockfishPlugin",
+    "rel": "android/app/src/main/kotlin/com/example/openeval/stockfish/StockfishPlugin.kt",
+    "lang": "kotlin",
+    "imports_raw": [
+     "android.os.Handler",
+     "android.os.Looper"
+    ],
+    "externals": [
+     "java.io.BufferedReader",
+     "java.io.BufferedWriter",
+     "java.io.File",
+     "java.io.FileOutputStream",
+     "java.io.InputStreamReader",
+     "java.io.OutputStreamWriter",
+     "java.util.concurrent.Executors"
+    ],
+    "defs": [
+     {
+      "n": "StockfishPlugin",
+      "k": "class",
+      "l": 12
+     },
+     {
+      "n": "initialize",
+      "k": "func",
+      "l": 23
+     },
+     {
+      "n": "configure",
+      "k": "func",
+      "l": 36
+     },
+     {
+      "n": "setPosition",
+      "k": "func",
+      "l": 53
+     },
+     {
+      "n": "go",
+      "k": "func",
+      "l": 69
+     },
+     {
+      "n": "getBestMove",
+      "k": "func",
+      "l": 118
+     },
+     {
+      "n": "stop",
+      "k": "func",
+      "l": 150
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 158
+     },
+     {
+      "n": "copyStockfishBinary",
+      "k": "func",
+      "l": 171
+     },
+     {
+      "n": "startStockfish",
+      "k": "func",
+      "l": 186
+     },
+     {
+      "n": "sendCommand",
+      "k": "func",
+      "l": 207
+     },
+     {
+      "n": "parseInfoLine",
+      "k": "func",
+      "l": 220
+     },
+     {
+      "n": "calculateSkill",
+      "k": "func",
+      "l": 248
+     }
+    ],
+    "calls": [
+     [
+      "newSingleThreadExecutor",
+      17
+     ],
+     [
+      "Handler",
+      18
+     ],
+     [
+      "getMainLooper",
+      18
+     ],
+     [
+      "callback",
+      30
+     ],
+     [
+      "joinToString",
+      58
+     ],
+     [
+      "mapOf",
+      76
+     ],
+     [
+      "postDelayed",
+      78
+     ],
+     [
+      "Thread",
+      87
+     ],
+     [
+      "run",
+      88
+     ],
+     [
+      "readLine",
+      91
+     ],
+     [
+      "startsWith",
+      92
+     ],
+     [
+      "split",
+      93
+     ],
+     [
+      "isNotEmpty",
+      100
+     ],
+     [
+      "to",
+      108
+     ],
+     [
+      "start",
+      112
+     ],
+     [
+      "destroy",
+      163
+     ],
+     [
+      "shutdown",
+      169
+     ],
+     [
+      "File",
+      173
+     ],
+     [
+      "exists",
+      174
+     ],
+     [
+      "open",
+      176
+     ],
+     [
+      "FileOutputStream",
+      177
+     ],
+     [
+      "copyTo",
+      178
+     ],
+     [
+      "close",
+      179
+     ],
+     [
+      "setExecutable",
+      181
+     ],
+     [
+      "length",
+      189
+     ],
+     [
+      "ProcessBuilder",
+      195
+     ],
+     [
+      "directory",
+      196
+     ],
+     [
+      "redirectErrorStream",
+      197
+     ],
+     [
+      "BufferedReader",
+      199
+     ],
+     [
+      "InputStreamReader",
+      199
+     ],
+     [
+      "BufferedWriter",
+      200
+     ],
+     [
+      "OutputStreamWriter",
+      200
+     ],
+     [
+      "write",
+      214
+     ],
+     [
+      "flush",
+      215
+     ],
+     [
+      "Regex",
+      223
+     ],
+     [
+      "when",
+      226
+     ],
+     [
+      "toInt",
+      227
+     ],
+     [
+      "drop",
+      239
+     ],
+     [
+      "toList",
+      239
+     ],
+     [
+      "coerceIn",
+      250
+     ]
+    ],
+    "tops": [
+     "StockfishPlugin",
+     "calculateSkill",
+     "configure",
+     "copyStockfishBinary",
+     "dispose",
+     "getBestMove",
+     "go",
+     "initialize",
+     "parseInfoLine",
+     "sendCommand",
+     "setPosition",
+     "startStockfish",
+     "stop"
+    ],
+    "caps": [],
+    "loc": 253,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "android/build.gradle.kts": {
+   "m": 1789756536,
+   "s": 537,
+   "lang": "kotlin",
+   "rec": {
+    "id": "android.build.gradle",
+    "rel": "android/build.gradle.kts",
+    "lang": "kotlin",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [],
+    "calls": [],
+    "tops": [],
+    "caps": [],
+    "loc": 25,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "android/settings.gradle.kts": {
+   "m": 1789756537,
+   "s": 771,
+   "lang": "kotlin",
+   "rec": {
+    "id": "android.settings.gradle",
+    "rel": "android/settings.gradle.kts",
+    "lang": "kotlin",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [],
+    "calls": [],
+    "tops": [],
+    "caps": [],
+    "loc": 27,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/app.dart": {
+   "m": 1797085139,
+   "s": 5147,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.app",
+    "rel": "lib/app.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "package:openeval/core/theme/app_theme.dart",
+     "package:openeval/core/theme/board_themes/board_theme_provider.dart",
+     "package:openeval/core/theme/piece_sets/piece_set_provider.dart",
+     "package:openeval/features/game_importer/screens/game_importer_screen.dart",
+     "package:openeval/features/game_importer/controllers/game_importer_controller.dart",
+     "package:openeval/features/analysis/screens/analysis_screen.dart",
+     "package:openeval/features/analysis/controllers/analysis_controller.dart",
+     "package:openeval/features/bot_play/screens/bot_play_screen.dart",
+     "package:openeval/features/bot_play/controllers/bot_controller.dart",
+     "package:openeval/features/local_multiplayer/screens/local_mp_screen.dart",
+     "package:openeval/features/settings/controllers/settings_controller.dart",
+     "package:openeval/features/settings/screens/settings_screen.dart",
+     "package:openeval/features/png_analysis/controllers/png_analysis_controller.dart",
+     "package:openeval/features/png_analysis/screens/png_analysis_screen.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "App",
+      "k": "class",
+      "l": 17
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "MultiProvider",
+      "k": "func",
+      "l": 23
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 26
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 27
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 28
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 29
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 30
+     },
+     {
+      "n": "ChangeNotifierProvider",
+      "k": "func",
+      "l": 31
+     },
+     {
+      "n": "MainScreen",
+      "k": "class",
+      "l": 51
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 56
+     },
+     {
+      "n": "Scaffold",
+      "k": "func",
+      "l": 57
+     },
+     {
+      "n": "_buildMenuCard",
+      "k": "func",
+      "l": 78
+     },
+     {
+      "n": "_buildMenuCard",
+      "k": "func",
+      "l": 84
+     },
+     {
+      "n": "_buildMenuCard",
+      "k": "func",
+      "l": 90
+     },
+     {
+      "n": "_buildMenuCard",
+      "k": "func",
+      "l": 96
+     },
+     {
+      "n": "_buildMenuCard",
+      "k": "func",
+      "l": 102
+     }
+    ],
+    "calls": [
+     [
+      "BoardThemeProvider",
+      25
+     ],
+     [
+      "PieceSetProvider",
+      26
+     ],
+     [
+      "SettingsController",
+      27
+     ],
+     [
+      "GameImporterController",
+      28
+     ],
+     [
+      "AnalysisController",
+      29
+     ],
+     [
+      "BotController",
+      30
+     ],
+     [
+      "PngAnalysisController",
+      31
+     ],
+     [
+      "MaterialApp",
+      33
+     ],
+     [
+      "GameImporterScreen",
+      40
+     ],
+     [
+      "AnalysisScreen",
+      41
+     ],
+     [
+      "BotPlayScreen",
+      42
+     ],
+     [
+      "LocalMultiplayerScreen",
+      43
+     ],
+     [
+      "SettingsScreen",
+      44
+     ],
+     [
+      "PngAnalysisScreen",
+      45
+     ],
+     [
+      "AppBar",
+      58
+     ],
+     [
+      "Text",
+      59
+     ],
+     [
+      "TextStyle",
+      61
+     ],
+     [
+      "Color",
+      63
+     ],
+     [
+      "count",
+      66
+     ],
+     [
+      "all",
+      70
+     ],
+     [
+      "pushNamed",
+      76
+     ],
+     [
+      "Card",
+      119
+     ],
+     [
+      "RoundedRectangleBorder",
+      121
+     ],
+     [
+      "circular",
+      121
+     ],
+     [
+      "InkWell",
+      122
+     ],
+     [
+      "Column",
+      125
+     ],
+     [
+      "Icon",
+      128
+     ],
+     [
+      "SizedBox",
+      129
+     ]
+    ],
+    "tops": [
+     "App",
+     "ChangeNotifierProvider",
+     "MainScreen",
+     "MultiProvider",
+     "Scaffold",
+     "_buildMenuCard",
+     "build"
+    ],
+    "caps": [],
+    "loc": 138,
+    "todos": [],
+    "entry": true,
+    "pkg": ""
+   }
+  },
+  "lib/core/constants/app_constants.dart": {
+   "m": 1789756545,
+   "s": 886,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.constants.app_constants",
+    "rel": "lib/core/constants/app_constants.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AppConstants",
+      "k": "class",
+      "l": 1
+     }
+    ],
+    "calls": [],
+    "tops": [
+     "AppConstants"
+    ],
+    "caps": [],
+    "loc": 21,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/constants/colors.dart": {
+   "m": 1789756545,
+   "s": 1151,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.constants.colors",
+    "rel": "lib/core/constants/colors.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AppColors",
+      "k": "class",
+      "l": 2
+     }
+    ],
+    "calls": [
+     [
+      "Color",
+      4
+     ]
+    ],
+    "tops": [
+     "AppColors"
+    ],
+    "caps": [],
+    "loc": 25,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/constants/sizes.dart": {
+   "m": 1789756545,
+   "s": 519,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.constants.sizes",
+    "rel": "lib/core/constants/sizes.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AppSizes",
+      "k": "class",
+      "l": 1
+     }
+    ],
+    "calls": [],
+    "tops": [
+     "AppSizes"
+    ],
+    "caps": [],
+    "loc": 16,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/theme/app_theme.dart": {
+   "m": 1789756545,
+   "s": 1757,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.theme.app_theme",
+    "rel": "lib/core/theme/app_theme.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/colors.dart",
+     "package:openeval/core/theme/board_themes/board_theme.dart",
+     "package:openeval/core/theme/piece_sets/piece_set.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AppTheme",
+      "k": "class",
+      "l": 5
+     }
+    ],
+    "calls": [
+     [
+      "ThemeData",
+      8
+     ],
+     [
+      "AppBarTheme",
+      13
+     ],
+     [
+      "ElevatedButtonThemeData",
+      18
+     ],
+     [
+      "styleFrom",
+      19
+     ],
+     [
+      "symmetric",
+      22
+     ],
+     [
+      "RoundedRectangleBorder",
+      23
+     ],
+     [
+      "circular",
+      23
+     ],
+     [
+      "Color",
+      34
+     ]
+    ],
+    "tops": [
+     "AppTheme"
+    ],
+    "caps": [],
+    "loc": 51,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/theme/board_themes/board_theme.dart": {
+   "m": 1789756545,
+   "s": 1399,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.theme.board_themes.board_theme",
+    "rel": "lib/core/theme/board_themes/board_theme.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BoardTheme",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "getAllThemes",
+      "k": "func",
+      "l": 17
+     }
+    ],
+    "calls": [
+     [
+      "Color",
+      22
+     ]
+    ],
+    "tops": [
+     "BoardTheme",
+     "getAllThemes"
+    ],
+    "caps": [],
+    "loc": 53,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/theme/board_themes/board_theme_provider.dart": {
+   "m": 1789756545,
+   "s": 357,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.theme.board_themes.board_theme_provider",
+    "rel": "lib/core/theme/board_themes/board_theme_provider.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "board_theme.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BoardThemeProvider",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "setTheme",
+      "k": "func",
+      "l": 9
+     }
+    ],
+    "calls": [
+     [
+      "getAllThemes",
+      6
+     ],
+     [
+      "notifyListeners",
+      12
+     ]
+    ],
+    "tops": [
+     "BoardThemeProvider",
+     "setTheme"
+    ],
+    "caps": [],
+    "loc": 15,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/theme/piece_sets/piece_set.dart": {
+   "m": 1789756545,
+   "s": 1342,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.theme.piece_sets.piece_set",
+    "rel": "lib/core/theme/piece_sets/piece_set.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PieceSet",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "defaultSymbols",
+      "k": "func",
+      "l": 15
+     },
+     {
+      "n": "crystalSymbols",
+      "k": "func",
+      "l": 24
+     },
+     {
+      "n": "getAllSets",
+      "k": "func",
+      "l": 33
+     }
+    ],
+    "calls": [],
+    "tops": [
+     "PieceSet",
+     "crystalSymbols",
+     "defaultSymbols",
+     "getAllSets"
+    ],
+    "caps": [],
+    "loc": 51,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/theme/piece_sets/piece_set_provider.dart": {
+   "m": 1789756545,
+   "s": 329,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.theme.piece_sets.piece_set_provider",
+    "rel": "lib/core/theme/piece_sets/piece_set_provider.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "piece_set.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PieceSetProvider",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "setSet",
+      "k": "func",
+      "l": 9
+     }
+    ],
+    "calls": [
+     [
+      "getAllSets",
+      6
+     ],
+     [
+      "notifyListeners",
+      12
+     ]
+    ],
+    "tops": [
+     "PieceSetProvider",
+     "setSet"
+    ],
+    "caps": [],
+    "loc": 15,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/utils/converter.dart": {
+   "m": 1789756545,
+   "s": 818,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.utils.converter",
+    "rel": "lib/core/utils/converter.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:intl/intl.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "Converter",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "formatCentipawns",
+      "k": "func",
+      "l": 4
+     },
+     {
+      "n": "formatElo",
+      "k": "func",
+      "l": 8
+     },
+     {
+      "n": "formatDate",
+      "k": "func",
+      "l": 12
+     },
+     {
+      "n": "formatTime",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "generateGameId",
+      "k": "func",
+      "l": 28
+     }
+    ],
+    "calls": [
+     [
+      "toStringAsFixed",
+      6
+     ],
+     [
+      "parse",
+      16
+     ],
+     [
+      "DateFormat",
+      17
+     ],
+     [
+      "format",
+      17
+     ],
+     [
+      "now",
+      30
+     ],
+     [
+      "toString",
+      30
+     ]
+    ],
+    "tops": [
+     "Converter",
+     "formatCentipawns",
+     "formatDate",
+     "formatElo",
+     "formatTime",
+     "generateGameId"
+    ],
+    "caps": [],
+    "loc": 33,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/core/utils/validators.dart": {
+   "m": 1789756545,
+   "s": 1221,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.core.utils.validators",
+    "rel": "lib/core/utils/validators.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [
+     "dart:core"
+    ],
+    "defs": [
+     {
+      "n": "Validators",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "isValidChessComUrl",
+      "k": "func",
+      "l": 4
+     },
+     {
+      "n": "isValidPgn",
+      "k": "func",
+      "l": 13
+     },
+     {
+      "n": "isValidElo",
+      "k": "func",
+      "l": 18
+     },
+     {
+      "n": "isValidDepth",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "validateUrl",
+      "k": "func",
+      "l": 26
+     },
+     {
+      "n": "validateElo",
+      "k": "func",
+      "l": 32
+     },
+     {
+      "n": "validateDepth",
+      "k": "func",
+      "l": 37
+     }
+    ],
+    "calls": [
+     [
+      "parse",
+      6
+     ],
+     [
+      "contains",
+      7
+     ],
+     [
+      "trim",
+      15
+     ]
+    ],
+    "tops": [
+     "Validators",
+     "isValidChessComUrl",
+     "isValidDepth",
+     "isValidElo",
+     "isValidPgn",
+     "validateDepth",
+     "validateElo",
+     "validateUrl"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/models/game_model.dart": {
+   "m": 1789756545,
+   "s": 2169,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.models.game_model",
+    "rel": "lib/data/models/game_model.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "GameModel",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "GameModel",
+      "k": "func",
+      "l": 31
+     },
+     {
+      "n": "toJson",
+      "k": "func",
+      "l": 48
+     },
+     {
+      "n": "MoveData",
+      "k": "class",
+      "l": 63
+     },
+     {
+      "n": "toJson",
+      "k": "func",
+      "l": 76
+     }
+    ],
+    "calls": [
+     [
+      "fromJson",
+      30
+     ],
+     [
+      "map",
+      43
+     ],
+     [
+      "toList",
+      44
+     ]
+    ],
+    "tops": [
+     "GameModel",
+     "MoveData",
+     "toJson"
+    ],
+    "caps": [],
+    "loc": 93,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/models/move_analysis_model.dart": {
+   "m": 1789756545,
+   "s": 1855,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.models.move_analysis_model",
+    "rel": "lib/data/models/move_analysis_model.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/app_constants.dart",
+     "package:openeval/core/constants/colors.dart"
+    ],
+    "externals": [
+     "dart:math"
+    ],
+    "defs": [
+     {
+      "n": "MoveAnalysisModel",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "EvalScore",
+      "k": "class",
+      "l": 23
+     },
+     {
+      "n": "classify",
+      "k": "func",
+      "l": 34
+     },
+     {
+      "n": "_sigmoidConfidence",
+      "k": "func",
+      "l": 58
+     }
+    ],
+    "calls": [
+     [
+      "abs",
+      36
+     ],
+     [
+      "exp",
+      63
+     ]
+    ],
+    "tops": [
+     "EvalScore",
+     "MoveAnalysisModel",
+     "_sigmoidConfidence",
+     "classify"
+    ],
+    "caps": [],
+    "loc": 67,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/models/pgn_game_model.dart": {
+   "m": 1789756545,
+   "s": 2061,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.models.pgn_game_model",
+    "rel": "lib/data/models/pgn_game_model.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PgnGameModel",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "toJson",
+      "k": "func",
+      "l": 39
+     },
+     {
+      "n": "ParsedPgn",
+      "k": "class",
+      "l": 52
+     }
+    ],
+    "calls": [
+     [
+      "fromJson",
+      26
+     ],
+     [
+      "fromRaw",
+      66
+     ],
+     [
+      "trim",
+      67
+     ],
+     [
+      "split",
+      67
+     ],
+     [
+      "startsWith",
+      72
+     ],
+     [
+      "RegExp",
+      73
+     ],
+     [
+      "firstMatch",
+      73
+     ],
+     [
+      "group",
+      75
+     ],
+     [
+      "addAll",
+      78
+     ],
+     [
+      "where",
+      78
+     ],
+     [
+      "toList",
+      83
+     ]
+    ],
+    "tops": [
+     "ParsedPgn",
+     "PgnGameModel",
+     "toJson"
+    ],
+    "caps": [],
+    "loc": 90,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/repositories/analysis_repository.dart": {
+   "m": 1789756545,
+   "s": 1333,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.repositories.analysis_repository",
+    "rel": "lib/data/repositories/analysis_repository.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:shared_preferences/shared_preferences.dart",
+     "package:openeval/data/models/move_analysis_model.dart"
+    ],
+    "externals": [
+     "dart:convert"
+    ],
+    "defs": [
+     {
+      "n": "AnalysisRepository",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "getSavedAnalyses",
+      "k": "func",
+      "l": 7
+     },
+     {
+      "n": "saveAnalysis",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "clearAnalyses",
+      "k": "func",
+      "l": 37
+     }
+    ],
+    "calls": [
+     [
+      "getInstance",
+      9
+     ],
+     [
+      "getString",
+      10
+     ],
+     [
+      "decode",
+      12
+     ],
+     [
+      "map",
+      13
+     ],
+     [
+      "MoveAnalysisModel",
+      13
+     ],
+     [
+      "toDouble",
+      18
+     ],
+     [
+      "toList",
+      20
+     ],
+     [
+      "setString",
+      25
+     ],
+     [
+      "encode",
+      27
+     ],
+     [
+      "remove",
+      40
+     ]
+    ],
+    "tops": [
+     "AnalysisRepository",
+     "clearAnalyses",
+     "getSavedAnalyses",
+     "saveAnalysis"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/repositories/game_repository.dart": {
+   "m": 1789756545,
+   "s": 1496,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.repositories.game_repository",
+    "rel": "lib/data/repositories/game_repository.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:shared_preferences/shared_preferences.dart",
+     "package:openeval/data/models/game_model.dart",
+     "package:openeval/data/models/pgn_game_model.dart",
+     "package:openeval/data/services/api_manager.dart"
+    ],
+    "externals": [
+     "dart:convert"
+    ],
+    "defs": [
+     {
+      "n": "GameRepository",
+      "k": "class",
+      "l": 6
+     },
+     {
+      "n": "fetchGameByUrl",
+      "k": "func",
+      "l": 12
+     },
+     {
+      "n": "getSavedGames",
+      "k": "func",
+      "l": 16
+     },
+     {
+      "n": "saveGame",
+      "k": "func",
+      "l": 24
+     },
+     {
+      "n": "deleteGame",
+      "k": "func",
+      "l": 31
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 38
+     }
+    ],
+    "calls": [
+     [
+      "ApiManager",
+      11
+     ],
+     [
+      "getInstance",
+      18
+     ],
+     [
+      "getString",
+      19
+     ],
+     [
+      "decode",
+      21
+     ],
+     [
+      "map",
+      22
+     ],
+     [
+      "fromJson",
+      22
+     ],
+     [
+      "toList",
+      22
+     ],
+     [
+      "add",
+      28
+     ],
+     [
+      "setString",
+      29
+     ],
+     [
+      "encode",
+      29
+     ],
+     [
+      "toJson",
+      29
+     ],
+     [
+      "removeWhere",
+      35
+     ]
+    ],
+    "tops": [
+     "GameRepository",
+     "deleteGame",
+     "dispose",
+     "fetchGameByUrl",
+     "getSavedGames",
+     "saveGame"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/services/api_manager.dart": {
+   "m": 1789756545,
+   "s": 1817,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.services.api_manager",
+    "rel": "lib/data/services/api_manager.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:http/http.dart",
+     "package:openeval/data/models/pgn_game_model.dart"
+    ],
+    "externals": [
+     "dart:convert"
+    ],
+    "defs": [
+     {
+      "n": "ApiManager",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "fetchGameByUrl",
+      "k": "func",
+      "l": 10
+     },
+     {
+      "n": "fetchGameById",
+      "k": "func",
+      "l": 16
+     },
+     {
+      "n": "fetchPgn",
+      "k": "func",
+      "l": 25
+     },
+     {
+      "n": "getGameMetadata",
+      "k": "func",
+      "l": 33
+     },
+     {
+      "n": "_extractGameId",
+      "k": "func",
+      "l": 41
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 55
+     }
+    ],
+    "calls": [
+     [
+      "Client",
+      9
+     ],
+     [
+      "Exception",
+      13
+     ],
+     [
+      "get",
+      18
+     ],
+     [
+      "parse",
+      18
+     ],
+     [
+      "decode",
+      22
+     ],
+     [
+      "fromJson",
+      23
+     ],
+     [
+      "split",
+      45
+     ],
+     [
+      "indexOf",
+      46
+     ],
+     [
+      "close",
+      57
+     ]
+    ],
+    "tops": [
+     "ApiManager",
+     "_extractGameId",
+     "dispose",
+     "fetchGameById",
+     "fetchGameByUrl",
+     "fetchPgn",
+     "getGameMetadata"
+    ],
+    "caps": [],
+    "loc": 60,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/data/services/stockfish_service.dart": {
+   "m": 1789768562,
+   "s": 2411,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.data.services.stockfish_service",
+    "rel": "lib/data/services/stockfish_service.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:flutter/services.dart",
+     "package:path_provider/path_provider.dart"
+    ],
+    "externals": [
+     "dart:async"
+    ],
+    "defs": [
+     {
+      "n": "StockfishService",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "initialize",
+      "k": "func",
+      "l": 19
+     },
+     {
+      "n": "stop",
+      "k": "func",
+      "l": 79
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 83
+     }
+    ],
+    "calls": [
+     [
+      "MethodChannel",
+      12
+     ],
+     [
+      "broadcast",
+      16
+     ],
+     [
+      "getApplicationDocumentsDirectory",
+      23
+     ],
+     [
+      "startsWith",
+      27
+     ],
+     [
+      "debugPrint",
+      28
+     ],
+     [
+      "configure",
+      37
+     ],
+     [
+      "invokeMethod",
+      44
+     ],
+     [
+      "setPosition",
+      52
+     ],
+     [
+      "startAnalysis",
+      60
+     ],
+     [
+      "getBestMove",
+      71
+     ]
+    ],
+    "tops": [
+     "StockfishService",
+     "dispose",
+     "initialize",
+     "stop"
+    ],
+    "caps": [],
+    "loc": 89,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/evaluator/eval_score.dart": {
+   "m": 1789756545,
+   "s": 2311,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.evaluator.eval_score",
+    "rel": "lib/engine/evaluator/eval_score.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/app_constants.dart"
+    ],
+    "externals": [
+     "dart:math"
+    ],
+    "defs": [
+     {
+      "n": "EvalScore",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "classify",
+      "k": "func",
+      "l": 15
+     },
+     {
+      "n": "_sigmoidConfidence",
+      "k": "func",
+      "l": 39
+     },
+     {
+      "n": "toLabel",
+      "k": "func",
+      "l": 47
+     },
+     {
+      "n": "toColor",
+      "k": "func",
+      "l": 59
+     }
+    ],
+    "calls": [
+     [
+      "abs",
+      17
+     ],
+     [
+      "exp",
+      44
+     ],
+     [
+      "Color",
+      62
+     ]
+    ],
+    "tops": [
+     "EvalScore",
+     "_sigmoidConfidence",
+     "classify",
+     "toColor",
+     "toLabel"
+    ],
+    "caps": [],
+    "loc": 72,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/evaluator/evaluator.dart": {
+   "m": 1789756545,
+   "s": 1038,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.evaluator.evaluator",
+    "rel": "lib/engine/evaluator/evaluator.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:openeval/engine/evaluator/eval_score.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "Evaluator",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "evaluateMoveSequence",
+      "k": "func",
+      "l": 4
+     },
+     {
+      "n": "calculatePrecision",
+      "k": "func",
+      "l": 7
+     },
+     {
+      "n": "generatePrecisionChart",
+      "k": "func",
+      "l": 18
+     }
+    ],
+    "calls": [
+     [
+      "map",
+      5
+     ],
+     [
+      "classify",
+      5
+     ],
+     [
+      "toList",
+      5
+     ],
+     [
+      "asMap",
+      20
+     ],
+     [
+      "sublist",
+      28
+     ]
+    ],
+    "tops": [
+     "Evaluator",
+     "calculatePrecision",
+     "evaluateMoveSequence",
+     "generatePrecisionChart"
+    ],
+    "caps": [],
+    "loc": 33,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/stockfish/stockfish_config.dart": {
+   "m": 1789756545,
+   "s": 348,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.stockfish.stockfish_config",
+    "rel": "lib/engine/stockfish/stockfish_config.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [
+     {
+      "n": "StockfishConfig",
+      "k": "class",
+      "l": 1
+     }
+    ],
+    "calls": [],
+    "tops": [
+     "StockfishConfig"
+    ],
+    "caps": [],
+    "loc": 13,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/stockfish/stockfish_engine.dart": {
+   "m": 1789763829,
+   "s": 1035,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.stockfish.stockfish_engine",
+    "rel": "lib/engine/stockfish/stockfish_engine.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:openeval/data/services/stockfish_service.dart",
+     "package:openeval/engine/evaluator/eval_score.dart"
+    ],
+    "externals": [
+     "dart:async"
+    ],
+    "defs": [
+     {
+      "n": "StockfishEngine",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "initialize",
+      "k": "func",
+      "l": 12
+     },
+     {
+      "n": "getBestMove",
+      "k": "func",
+      "l": 31
+     },
+     {
+      "n": "stopAnalysis",
+      "k": "func",
+      "l": 35
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 40
+     }
+    ],
+    "calls": [
+     [
+      "configure",
+      17
+     ],
+     [
+      "startAnalysis",
+      25
+     ],
+     [
+      "stop",
+      38
+     ]
+    ],
+    "tops": [
+     "StockfishEngine",
+     "dispose",
+     "getBestMove",
+     "initialize",
+     "stopAnalysis"
+    ],
+    "caps": [],
+    "loc": 45,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/uci/uci_command.dart": {
+   "m": 1789756545,
+   "s": 2198,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.uci.uci_command",
+    "rel": "lib/engine/uci/uci_command.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [
+     {
+      "n": "UciCommand",
+      "k": "class",
+      "l": 1
+     },
+     {
+      "n": "uciNewGameCommand",
+      "k": "func",
+      "l": 23
+     },
+     {
+      "n": "isReadyCommand",
+      "k": "func",
+      "l": 25
+     },
+     {
+      "n": "uciInitCommand",
+      "k": "func",
+      "l": 26
+     },
+     {
+      "n": "quitCommand",
+      "k": "func",
+      "l": 27
+     },
+     {
+      "n": "depthCommand",
+      "k": "func",
+      "l": 44
+     },
+     {
+      "n": "infiniteCommand",
+      "k": "func",
+      "l": 47
+     },
+     {
+      "n": "eloCommand",
+      "k": "func",
+      "l": 50
+     },
+     {
+      "n": "skillCommand",
+      "k": "func",
+      "l": 55
+     },
+     {
+      "n": "toString",
+      "k": "func",
+      "l": 62
+     }
+    ],
+    "calls": [
+     [
+      "positionCommand",
+      29
+     ],
+     [
+      "StringBuffer",
+      33
+     ],
+     [
+      "write",
+      35
+     ],
+     [
+      "join",
+      40
+     ],
+     [
+      "addAll",
+      54
+     ],
+     [
+      "map",
+      65
+     ]
+    ],
+    "tops": [
+     "UciCommand",
+     "depthCommand",
+     "eloCommand",
+     "infiniteCommand",
+     "isReadyCommand",
+     "quitCommand",
+     "skillCommand",
+     "toString",
+     "uciInitCommand",
+     "uciNewGameCommand"
+    ],
+    "caps": [],
+    "loc": 68,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/engine/uci/uci_parser.dart": {
+   "m": 1789756545,
+   "s": 1654,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.engine.uci.uci_parser",
+    "rel": "lib/engine/uci/uci_parser.dart",
+    "lang": "dart",
+    "imports_raw": [],
+    "externals": [],
+    "defs": [
+     {
+      "n": "UciParser",
+      "k": "class",
+      "l": 1
+     },
+     {
+      "n": "parseInfoLine",
+      "k": "func",
+      "l": 2
+     },
+     {
+      "n": "parseBestMove",
+      "k": "func",
+      "l": 44
+     },
+     {
+      "n": "parsePonderLine",
+      "k": "func",
+      "l": 50
+     }
+    ],
+    "calls": [
+     [
+      "trim",
+      4
+     ],
+     [
+      "split",
+      4
+     ],
+     [
+      "RegExp",
+      4
+     ],
+     [
+      "parse",
+      13
+     ],
+     [
+      "skip",
+      35
+     ],
+     [
+      "toList",
+      35
+     ],
+     [
+      "join",
+      36
+     ],
+     [
+      "startsWith",
+      46
+     ]
+    ],
+    "tops": [
+     "UciParser",
+     "parseBestMove",
+     "parseInfoLine",
+     "parsePonderLine"
+    ],
+    "caps": [],
+    "loc": 57,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/controllers/analysis_controller.dart": {
+   "m": 1789763839,
+   "s": 2951,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.controllers.analysis_controller",
+    "rel": "lib/features/analysis/controllers/analysis_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:openeval/data/services/stockfish_service.dart",
+     "package:openeval/engine/stockfish/stockfish_engine.dart",
+     "package:openeval/data/repositories/analysis_repository.dart",
+     "package:openeval/data/models/move_analysis_model.dart",
+     "package:openeval/engine/evaluator/eval_score.dart"
+    ],
+    "externals": [
+     "dart:async"
+    ],
+    "defs": [
+     {
+      "n": "AnalysisController",
+      "k": "class",
+      "l": 8
+     },
+     {
+      "n": "_updateAnalysis",
+      "k": "func",
+      "l": 57
+     },
+     {
+      "n": "calculatePrecision",
+      "k": "func",
+      "l": 73
+     },
+     {
+      "n": "setDepth",
+      "k": "func",
+      "l": 81
+     },
+     {
+      "n": "stopAnalysis",
+      "k": "func",
+      "l": 86
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 95
+     }
+    ],
+    "calls": [
+     [
+      "StockfishEngine",
+      22
+     ],
+     [
+      "AnalysisRepository",
+      23
+     ],
+     [
+      "unmodifiable",
+      25
+     ],
+     [
+      "startAnalysis",
+      32
+     ],
+     [
+      "notifyListeners",
+      37
+     ],
+     [
+      "initialize",
+      39
+     ],
+     [
+      "configure",
+      40
+     ],
+     [
+      "listen",
+      42
+     ],
+     [
+      "toString",
+      51
+     ],
+     [
+      "containsKey",
+      59
+     ],
+     [
+      "classify",
+      61
+     ],
+     [
+      "add",
+      62
+     ],
+     [
+      "MoveAnalysisModel",
+      62
+     ],
+     [
+      "toDouble",
+      67
+     ],
+     [
+      "where",
+      77
+     ],
+     [
+      "abs",
+      77
+     ],
+     [
+      "saveAnalysis",
+      78
+     ]
+    ],
+    "tops": [
+     "AnalysisController",
+     "_updateAnalysis",
+     "calculatePrecision",
+     "dispose",
+     "setDepth",
+     "stopAnalysis"
+    ],
+    "caps": [],
+    "loc": 100,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/models/analysis_result.dart": {
+   "m": 1789756545,
+   "s": 886,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.models.analysis_result",
+    "rel": "lib/features/analysis/models/analysis_result.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:openeval/data/models/move_analysis_model.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AnalysisResult",
+      "k": "class",
+      "l": 2
+     }
+    ],
+    "calls": [
+     [
+      "fromAnalyses",
+      16
+     ],
+     [
+      "where",
+      19
+     ],
+     [
+      "abs",
+      19
+     ],
+     [
+      "toStringAsFixed",
+      21
+     ]
+    ],
+    "tops": [
+     "AnalysisResult"
+    ],
+    "caps": [],
+    "loc": 30,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/screens/analysis_screen.dart": {
+   "m": 1789763989,
+   "s": 1292,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.screens.analysis_screen",
+    "rel": "lib/features/analysis/screens/analysis_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "../controllers/analysis_controller.dart",
+     "../widgets/evaluation_bar.dart",
+     "../widgets/move_list_widget.dart",
+     "../widgets/precision_graph.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AnalysisScreen",
+      "k": "class",
+      "l": 7
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 12
+     },
+     {
+      "n": "Scaffold",
+      "k": "func",
+      "l": 13
+     }
+    ],
+    "calls": [
+     [
+      "AppBar",
+      14
+     ],
+     [
+      "Text",
+      15
+     ],
+     [
+      "IconButton",
+      17
+     ],
+     [
+      "Icon",
+      18
+     ],
+     [
+      "stopAnalysis",
+      19
+     ],
+     [
+      "map",
+      25
+     ],
+     [
+      "toDouble",
+      25
+     ],
+     [
+      "toList",
+      25
+     ],
+     [
+      "Column",
+      26
+     ],
+     [
+      "EvaluationBar",
+      28
+     ],
+     [
+      "SizedBox",
+      29
+     ],
+     [
+      "LinearProgressIndicator",
+      30
+     ],
+     [
+      "Expanded",
+      32
+     ],
+     [
+      "MoveListWidget",
+      32
+     ],
+     [
+      "PrecisionGraph",
+      33
+     ]
+    ],
+    "tops": [
+     "AnalysisScreen",
+     "Scaffold",
+     "build"
+    ],
+    "caps": [],
+    "loc": 41,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/widgets/evaluation_bar.dart": {
+   "m": 1789763839,
+   "s": 1666,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.widgets.evaluation_bar",
+    "rel": "lib/features/analysis/widgets/evaluation_bar.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "EvaluationBar",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 9
+     }
+    ],
+    "calls": [
+     [
+      "Container",
+      10
+     ],
+     [
+      "symmetric",
+      12
+     ],
+     [
+      "Column",
+      13
+     ],
+     [
+      "LinearProgressIndicator",
+      18
+     ],
+     [
+      "abs",
+      19
+     ],
+     [
+      "clamp",
+      19
+     ],
+     [
+      "Color",
+      22
+     ],
+     [
+      "SizedBox",
+      26
+     ],
+     [
+      "Row",
+      27
+     ],
+     [
+      "Text",
+      30
+     ],
+     [
+      "TextStyle",
+      30
+     ],
+     [
+      "toStringAsFixed",
+      32
+     ]
+    ],
+    "tops": [
+     "EvaluationBar",
+     "build"
+    ],
+    "caps": [],
+    "loc": 48,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/widgets/move_list_widget.dart": {
+   "m": 1789763894,
+   "s": 1178,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.widgets.move_list_widget",
+    "rel": "lib/features/analysis/widgets/move_list_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/data/models/move_analysis_model.dart",
+     "package:openeval/engine/evaluator/eval_score.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "MoveListWidget",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "Expanded",
+      "k": "func",
+      "l": 12
+     }
+    ],
+    "calls": [
+     [
+      "builder",
+      13
+     ],
+     [
+      "ListTile",
+      17
+     ],
+     [
+      "Text",
+      18
+     ],
+     [
+      "toStringAsFixed",
+      19
+     ],
+     [
+      "TextStyle",
+      22
+     ],
+     [
+      "abs",
+      23
+     ],
+     [
+      "Color",
+      24
+     ]
+    ],
+    "tops": [
+     "Expanded",
+     "MoveListWidget",
+     "build"
+    ],
+    "caps": [],
+    "loc": 36,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/analysis/widgets/precision_graph.dart": {
+   "m": 1789764043,
+   "s": 330,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.analysis.widgets.precision_graph",
+    "rel": "lib/features/analysis/widgets/precision_graph.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:fl_chart/fl_chart.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PrecisionGraph",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 8
+     }
+    ],
+    "calls": [
+     [
+      "SizedBox",
+      9
+     ],
+     [
+      "Center",
+      11
+     ],
+     [
+      "Text",
+      11
+     ]
+    ],
+    "tops": [
+     "PrecisionGraph",
+     "build"
+    ],
+    "caps": [],
+    "loc": 15,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/bot_play/controllers/bot_controller.dart": {
+   "m": 1789764018,
+   "s": 1171,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.bot_play.controllers.bot_controller",
+    "rel": "lib/features/bot_play/controllers/bot_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:openeval/data/services/stockfish_service.dart",
+     "package:openeval/engine/stockfish/stockfish_engine.dart",
+     "package:openeval/engine/stockfish/stockfish_config.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BotController",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "setElo",
+      "k": "func",
+      "l": 19
+     },
+     {
+      "n": "startGame",
+      "k": "func",
+      "l": 24
+     },
+     {
+      "n": "getMove",
+      "k": "func",
+      "l": 32
+     },
+     {
+      "n": "stopGame",
+      "k": "func",
+      "l": 36
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 44
+     }
+    ],
+    "calls": [
+     [
+      "StockfishEngine",
+      14
+     ],
+     [
+      "notifyListeners",
+      22
+     ],
+     [
+      "initialize",
+      28
+     ],
+     [
+      "configure",
+      29
+     ],
+     [
+      "getBestMove",
+      34
+     ]
+    ],
+    "tops": [
+     "BotController",
+     "dispose",
+     "getMove",
+     "setElo",
+     "startGame",
+     "stopGame"
+    ],
+    "caps": [],
+    "loc": 49,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/bot_play/screens/bot_play_screen.dart": {
+   "m": 1797085110,
+   "s": 1358,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.bot_play.screens.bot_play_screen",
+    "rel": "lib/features/bot_play/screens/bot_play_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "../controllers/bot_controller.dart",
+     "../widgets/elo_slider.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BotPlayScreen",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 10
+     },
+     {
+      "n": "Scaffold",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "Padding",
+      "k": "func",
+      "l": 16
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 25
+     }
+    ],
+    "calls": [
+     [
+      "AppBar",
+      12
+     ],
+     [
+      "Text",
+      12
+     ],
+     [
+      "Builder",
+      13
+     ],
+     [
+      "all",
+      17
+     ],
+     [
+      "Column",
+      18
+     ],
+     [
+      "EloSlider",
+      21
+     ],
+     [
+      "setElo",
+      23
+     ],
+     [
+      "TextStyle",
+      28
+     ],
+     [
+      "icon",
+      31
+     ],
+     [
+      "startGame",
+      32
+     ],
+     [
+      "Icon",
+      33
+     ]
+    ],
+    "tops": [
+     "BotPlayScreen",
+     "Padding",
+     "Scaffold",
+     "SizedBox",
+     "build"
+    ],
+    "caps": [],
+    "loc": 44,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/bot_play/widgets/elo_slider.dart": {
+   "m": 1789756545,
+   "s": 1376,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.bot_play.widgets.elo_slider",
+    "rel": "lib/features/bot_play/widgets/elo_slider.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/app_constants.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "EloSlider",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "Card",
+      "k": "func",
+      "l": 12
+     }
+    ],
+    "calls": [
+     [
+      "Padding",
+      13
+     ],
+     [
+      "all",
+      14
+     ],
+     [
+      "Column",
+      15
+     ],
+     [
+      "Text",
+      18
+     ],
+     [
+      "TextStyle",
+      18
+     ],
+     [
+      "SizedBox",
+      19
+     ],
+     [
+      "Slider",
+      22
+     ],
+     [
+      "toDouble",
+      23
+     ],
+     [
+      "onEloChanged",
+      28
+     ],
+     [
+      "round",
+      28
+     ],
+     [
+      "Row",
+      30
+     ]
+    ],
+    "tops": [
+     "Card",
+     "EloSlider",
+     "build"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/game_importer/controllers/game_importer_controller.dart": {
+   "m": 1789756545,
+   "s": 1737,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.game_importer.controllers.game_importer_controller",
+    "rel": "lib/features/game_importer/controllers/game_importer_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:openeval/data/repositories/game_repository.dart",
+     "package:openeval/data/models/pgn_game_model.dart",
+     "package:openeval/core/utils/validators.dart"
+    ],
+    "externals": [
+     "dart:async"
+    ],
+    "defs": [
+     {
+      "n": "GameImporterController",
+      "k": "class",
+      "l": 6
+     },
+     {
+      "n": "setUrl",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "importGame",
+      "k": "func",
+      "l": 28
+     },
+     {
+      "n": "reset",
+      "k": "func",
+      "l": 59
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 70
+     }
+    ],
+    "calls": [
+     [
+      "GameRepository",
+      15
+     ],
+     [
+      "notifyListeners",
+      26
+     ],
+     [
+      "isValidChessComUrl",
+      36
+     ],
+     [
+      "fetchGameByUrl",
+      48
+     ],
+     [
+      "saveGame",
+      49
+     ],
+     [
+      "toString",
+      52
+     ]
+    ],
+    "tops": [
+     "GameImporterController",
+     "dispose",
+     "importGame",
+     "reset",
+     "setUrl"
+    ],
+    "caps": [],
+    "loc": 75,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/game_importer/screens/game_importer_screen.dart": {
+   "m": 1789764005,
+   "s": 2495,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.game_importer.screens.game_importer_screen",
+    "rel": "lib/features/game_importer/screens/game_importer_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "../controllers/game_importer_controller.dart",
+     "../widgets/url_input_widget.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "GameImporterScreen",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 10
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 51
+     }
+    ],
+    "calls": [
+     [
+      "Scaffold",
+      12
+     ],
+     [
+      "AppBar",
+      13
+     ],
+     [
+      "Text",
+      13
+     ],
+     [
+      "Padding",
+      14
+     ],
+     [
+      "all",
+      15
+     ],
+     [
+      "Column",
+      16
+     ],
+     [
+      "TextStyle",
+      21
+     ],
+     [
+      "UrlInputWidget",
+      29
+     ],
+     [
+      "Card",
+      38
+     ],
+     [
+      "ElevatedButton",
+      52
+     ],
+     [
+      "pushNamed",
+      53
+     ]
+    ],
+    "tops": [
+     "GameImporterScreen",
+     "SizedBox",
+     "build"
+    ],
+    "caps": [],
+    "loc": 66,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/game_importer/widgets/url_input_widget.dart": {
+   "m": 1789763989,
+   "s": 1599,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.game_importer.widgets.url_input_widget",
+    "rel": "lib/features/game_importer/widgets/url_input_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "UrlInputWidget",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "createState",
+      "k": "func",
+      "l": 20
+     },
+     {
+      "n": "_UrlInputWidgetState",
+      "k": "class",
+      "l": 22
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 25
+     }
+    ],
+    "calls": [
+     [
+      "Column",
+      26
+     ],
+     [
+      "TextField",
+      28
+     ],
+     [
+      "InputDecoration",
+      29
+     ],
+     [
+      "Icon",
+      32
+     ],
+     [
+      "OutlineInputBorder",
+      33
+     ],
+     [
+      "circular",
+      33
+     ],
+     [
+      "TextEditingController",
+      37
+     ],
+     [
+      "SizedBox",
+      39
+     ],
+     [
+      "icon",
+      40
+     ],
+     [
+      "CircularProgressIndicator",
+      46
+     ],
+     [
+      "Text",
+      49
+     ]
+    ],
+    "tops": [
+     "UrlInputWidget",
+     "_UrlInputWidgetState",
+     "build",
+     "createState"
+    ],
+    "caps": [],
+    "loc": 55,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/local_multiplayer/controllers/local_mp_controller.dart": {
+   "m": 1789756545,
+   "s": 1364,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.local_multiplayer.controllers.local_mp_controller",
+    "rel": "lib/features/local_multiplayer/controllers/local_mp_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:uuid/uuid.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "LocalMpController",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "makeMove",
+      "k": "func",
+      "l": 16
+     },
+     {
+      "n": "rotateBoard",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "resetGame",
+      "k": "func",
+      "l": 27
+     },
+     {
+      "n": "exportPgn",
+      "k": "func",
+      "l": 34
+     }
+    ],
+    "calls": [
+     [
+      "Uuid",
+      10
+     ],
+     [
+      "v4",
+      10
+     ],
+     [
+      "add",
+      18
+     ],
+     [
+      "notifyListeners",
+      20
+     ],
+     [
+      "clear",
+      31
+     ],
+     [
+      "StringBuffer",
+      36
+     ],
+     [
+      "writeln",
+      37
+     ],
+     [
+      "toString",
+      49
+     ]
+    ],
+    "tops": [
+     "LocalMpController",
+     "exportPgn",
+     "makeMove",
+     "resetGame",
+     "rotateBoard"
+    ],
+    "caps": [],
+    "loc": 52,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/local_multiplayer/screens/local_mp_screen.dart": {
+   "m": 1789756545,
+   "s": 734,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.local_multiplayer.screens.local_mp_screen",
+    "rel": "lib/features/local_multiplayer/screens/local_mp_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/widgets/board_rotation_widget.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "LocalMultiplayerScreen",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 8
+     },
+     {
+      "n": "Scaffold",
+      "k": "func",
+      "l": 9
+     },
+     {
+      "n": "IconButton",
+      "k": "func",
+      "l": 18
+     }
+    ],
+    "calls": [
+     [
+      "AppBar",
+      10
+     ],
+     [
+      "Text",
+      11
+     ],
+     [
+      "Icon",
+      14
+     ],
+     [
+      "Center",
+      24
+     ]
+    ],
+    "tops": [
+     "IconButton",
+     "LocalMultiplayerScreen",
+     "Scaffold",
+     "build"
+    ],
+    "caps": [],
+    "loc": 28,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/local_multiplayer/widgets/board_rotation_widget.dart": {
+   "m": 1789756545,
+   "s": 586,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.local_multiplayer.widgets.board_rotation_widget",
+    "rel": "lib/features/local_multiplayer/widgets/board_rotation_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:flutter/services.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BoardRotationWidget",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "createState",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "_BoardRotationWidgetState",
+      "k": "class",
+      "l": 13
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 16
+     }
+    ],
+    "calls": [
+     [
+      "rotate",
+      17
+     ]
+    ],
+    "tops": [
+     "BoardRotationWidget",
+     "_BoardRotationWidgetState",
+     "build",
+     "createState"
+    ],
+    "caps": [],
+    "loc": 23,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/png_analysis/controllers/png_analysis_controller.dart": {
+   "m": 1797085124,
+   "s": 1840,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.png_analysis.controllers.png_analysis_controller",
+    "rel": "lib/features/png_analysis/controllers/png_analysis_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:openeval/data/services/stockfish_service.dart",
+     "package:openeval/engine/stockfish/stockfish_engine.dart"
+    ],
+    "externals": [
+     "dart:async"
+    ],
+    "defs": [
+     {
+      "n": "PngAnalysisController",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "setImagePath",
+      "k": "func",
+      "l": 22
+     },
+     {
+      "n": "analyzePngImage",
+      "k": "func",
+      "l": 27
+     },
+     {
+      "n": "dispose",
+      "k": "func",
+      "l": 55
+     }
+    ],
+    "calls": [
+     [
+      "StockfishEngine",
+      15
+     ],
+     [
+      "notifyListeners",
+      25
+     ],
+     [
+      "initialize",
+      37
+     ],
+     [
+      "delayed",
+      39
+     ],
+     [
+      "Duration",
+      39
+     ],
+     [
+      "getBestMove",
+      43
+     ],
+     [
+      "bestMove",
+      44
+     ]
+    ],
+    "tops": [
+     "PngAnalysisController",
+     "analyzePngImage",
+     "dispose",
+     "setImagePath"
+    ],
+    "caps": [],
+    "loc": 60,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/png_analysis/screens/png_analysis_screen.dart": {
+   "m": 1797085124,
+   "s": 2853,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.png_analysis.screens.png_analysis_screen",
+    "rel": "lib/features/png_analysis/screens/png_analysis_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:provider/provider.dart",
+     "../controllers/png_analysis_controller.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PngAnalysisScreen",
+      "k": "class",
+      "l": 4
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 9
+     },
+     {
+      "n": "Scaffold",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "SizedBox",
+      "k": "func",
+      "l": 40
+     }
+    ],
+    "calls": [
+     [
+      "AppBar",
+      12
+     ],
+     [
+      "Text",
+      12
+     ],
+     [
+      "Padding",
+      13
+     ],
+     [
+      "all",
+      14
+     ],
+     [
+      "Column",
+      15
+     ],
+     [
+      "TextStyle",
+      20
+     ],
+     [
+      "icon",
+      28
+     ],
+     [
+      "analyzePngImage",
+      31
+     ],
+     [
+      "Icon",
+      32
+     ],
+     [
+      "Center",
+      37
+     ],
+     [
+      "CircularProgressIndicator",
+      37
+     ],
+     [
+      "Card",
+      42
+     ],
+     [
+      "Wrap",
+      54
+     ],
+     [
+      "map",
+      57
+     ],
+     [
+      "Chip",
+      57
+     ],
+     [
+      "toList",
+      58
+     ]
+    ],
+    "tops": [
+     "PngAnalysisScreen",
+     "Scaffold",
+     "SizedBox",
+     "build"
+    ],
+    "caps": [],
+    "loc": 71,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/settings/controllers/settings_controller.dart": {
+   "m": 1789756545,
+   "s": 1325,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.settings.controllers.settings_controller",
+    "rel": "lib/features/settings/controllers/settings_controller.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/foundation.dart",
+     "package:shared_preferences/shared_preferences.dart",
+     "package:openeval/core/theme/board_themes/board_theme.dart",
+     "package:openeval/core/theme/piece_sets/piece_set.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "SettingsController",
+      "k": "class",
+      "l": 5
+     },
+     {
+      "n": "setBoardTheme",
+      "k": "func",
+      "l": 16
+     },
+     {
+      "n": "setPieceSet",
+      "k": "func",
+      "l": 21
+     },
+     {
+      "n": "toggleSound",
+      "k": "func",
+      "l": 26
+     },
+     {
+      "n": "toggleAnimations",
+      "k": "func",
+      "l": 31
+     },
+     {
+      "n": "loadSettings",
+      "k": "func",
+      "l": 36
+     },
+     {
+      "n": "saveSettings",
+      "k": "func",
+      "l": 40
+     }
+    ],
+    "calls": [
+     [
+      "getAllThemes",
+      7
+     ],
+     [
+      "getAllSets",
+      8
+     ],
+     [
+      "notifyListeners",
+      19
+     ],
+     [
+      "getInstance",
+      38
+     ],
+     [
+      "setBool",
+      43
+     ]
+    ],
+    "tops": [
+     "SettingsController",
+     "loadSettings",
+     "saveSettings",
+     "setBoardTheme",
+     "setPieceSet",
+     "toggleAnimations",
+     "toggleSound"
+    ],
+    "caps": [],
+    "loc": 47,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/features/settings/screens/settings_screen.dart": {
+   "m": 1789756545,
+   "s": 1716,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.features.settings.screens.settings_screen",
+    "rel": "lib/features/settings/screens/settings_screen.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/features/settings/controllers/settings_controller.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "SettingsScreen",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 8
+     }
+    ],
+    "calls": [
+     [
+      "Scaffold",
+      9
+     ],
+     [
+      "AppBar",
+      10
+     ],
+     [
+      "Text",
+      10
+     ],
+     [
+      "ListView",
+      11
+     ],
+     [
+      "all",
+      12
+     ],
+     [
+      "TextStyle",
+      14
+     ],
+     [
+      "SizedBox",
+      15
+     ],
+     [
+      "Wrap",
+      16
+     ],
+     [
+      "ChoiceChip",
+      19
+     ],
+     [
+      "SwitchListTile",
+      37
+     ]
+    ],
+    "tops": [
+     "SettingsScreen",
+     "build"
+    ],
+    "caps": [],
+    "loc": 47,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/main.dart": {
+   "m": 1789768241,
+   "s": 597,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.main",
+    "rel": "lib/main.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:flutter/services.dart",
+     "package:openeval/app.dart",
+     "package:openeval/data/services/stockfish_service.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "main",
+      "k": "func",
+      "l": 5
+     }
+    ],
+    "calls": [
+     [
+      "ensureInitialized",
+      7
+     ],
+     [
+      "initialize",
+      9
+     ],
+     [
+      "debugPrint",
+      11
+     ],
+     [
+      "setPreferredOrientations",
+      13
+     ],
+     [
+      "runApp",
+      19
+     ],
+     [
+      "App",
+      19
+     ]
+    ],
+    "tops": [
+     "main"
+    ],
+    "caps": [],
+    "loc": 21,
+    "todos": [],
+    "entry": true,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/app_bar_widget.dart": {
+   "m": 1789756545,
+   "s": 661,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.app_bar_widget",
+    "rel": "lib/widgets/app_bar_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/colors.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "AppBarWidget",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 11
+     }
+    ],
+    "calls": [
+     [
+      "AppBar",
+      12
+     ],
+     [
+      "Text",
+      13
+     ],
+     [
+      "TextStyle",
+      13
+     ],
+     [
+      "fromHeight",
+      22
+     ]
+    ],
+    "tops": [
+     "AppBarWidget",
+     "build"
+    ],
+    "caps": [],
+    "loc": 24,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/board_rotation_widget.dart": {
+   "m": 1789756545,
+   "s": 586,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.board_rotation_widget",
+    "rel": "lib/widgets/board_rotation_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:flutter/services.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "BoardRotationWidget",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "createState",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "_BoardRotationWidgetState",
+      "k": "class",
+      "l": 13
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 16
+     }
+    ],
+    "calls": [
+     [
+      "rotate",
+      17
+     ]
+    ],
+    "tops": [
+     "BoardRotationWidget",
+     "_BoardRotationWidgetState",
+     "build",
+     "createState"
+    ],
+    "caps": [],
+    "loc": 23,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/chess_board_widget.dart": {
+   "m": 1789756545,
+   "s": 1154,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.chess_board_widget",
+    "rel": "lib/widgets/chess_board_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "ChessBoardWidget",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 16
+     }
+    ],
+    "calls": [
+     [
+      "Color",
+      11
+     ],
+     [
+      "rotate",
+      17
+     ],
+     [
+      "Container",
+      19
+     ],
+     [
+      "BoxDecoration",
+      22
+     ],
+     [
+      "all",
+      23
+     ],
+     [
+      "builder",
+      25
+     ],
+     [
+      "SliverGridDelegateWithFixedCrossAxisCount",
+      26
+     ]
+    ],
+    "tops": [
+     "ChessBoardWidget",
+     "build"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/elo_slider.dart": {
+   "m": 1789756545,
+   "s": 1376,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.elo_slider",
+    "rel": "lib/widgets/elo_slider.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart",
+     "package:openeval/core/constants/app_constants.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "EloSlider",
+      "k": "class",
+      "l": 3
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 11
+     },
+     {
+      "n": "Card",
+      "k": "func",
+      "l": 12
+     }
+    ],
+    "calls": [
+     [
+      "Padding",
+      13
+     ],
+     [
+      "all",
+      14
+     ],
+     [
+      "Column",
+      15
+     ],
+     [
+      "Text",
+      18
+     ],
+     [
+      "TextStyle",
+      18
+     ],
+     [
+      "SizedBox",
+      19
+     ],
+     [
+      "Slider",
+      22
+     ],
+     [
+      "toDouble",
+      23
+     ],
+     [
+      "onEloChanged",
+      28
+     ],
+     [
+      "round",
+      28
+     ],
+     [
+      "Row",
+      30
+     ]
+    ],
+    "tops": [
+     "Card",
+     "EloSlider",
+     "build"
+    ],
+    "caps": [],
+    "loc": 43,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/evaluation_bar.dart": {
+   "m": 1789756545,
+   "s": 880,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.evaluation_bar",
+    "rel": "lib/widgets/evaluation_bar.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "EvaluationBar",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 7
+     }
+    ],
+    "calls": [
+     [
+      "Container",
+      8
+     ],
+     [
+      "symmetric",
+      10
+     ],
+     [
+      "Row",
+      11
+     ],
+     [
+      "Expanded",
+      13
+     ],
+     [
+      "LinearProgressIndicator",
+      14
+     ],
+     [
+      "Color",
+      17
+     ],
+     [
+      "SizedBox",
+      21
+     ],
+     [
+      "Text",
+      22
+     ],
+     [
+      "TextStyle",
+      22
+     ]
+    ],
+    "tops": [
+     "EvaluationBar",
+     "build"
+    ],
+    "caps": [],
+    "loc": 30,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/loading_widget.dart": {
+   "m": 1789756545,
+   "s": 462,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.loading_widget",
+    "rel": "lib/widgets/loading_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "LoadingWidget",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 7
+     }
+    ],
+    "calls": [
+     [
+      "Center",
+      8
+     ],
+     [
+      "Column",
+      9
+     ],
+     [
+      "CircularProgressIndicator",
+      12
+     ],
+     [
+      "SizedBox",
+      13
+     ],
+     [
+      "Text",
+      14
+     ],
+     [
+      "TextStyle",
+      14
+     ]
+    ],
+    "tops": [
+     "LoadingWidget",
+     "build"
+    ],
+    "caps": [],
+    "loc": 20,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/move_list_widget.dart": {
+   "m": 1789756545,
+   "s": 495,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.move_list_widget",
+    "rel": "lib/widgets/move_list_widget.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "MoveListWidget",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 7
+     },
+     {
+      "n": "Expanded",
+      "k": "func",
+      "l": 8
+     }
+    ],
+    "calls": [
+     [
+      "builder",
+      9
+     ],
+     [
+      "ListTile",
+      12
+     ],
+     [
+      "Text",
+      13
+     ]
+    ],
+    "tops": [
+     "Expanded",
+     "MoveListWidget",
+     "build"
+    ],
+    "caps": [],
+    "loc": 22,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "lib/widgets/precision_graph.dart": {
+   "m": 1789756545,
+   "s": 642,
+   "lang": "dart",
+   "rec": {
+    "id": "lib.widgets.precision_graph",
+    "rel": "lib/widgets/precision_graph.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter/material.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "PrecisionGraph",
+      "k": "class",
+      "l": 2
+     },
+     {
+      "n": "build",
+      "k": "func",
+      "l": 7
+     }
+    ],
+    "calls": [
+     [
+      "SizedBox",
+      8
+     ],
+     [
+      "ListView",
+      10
+     ],
+     [
+      "Container",
+      12
+     ],
+     [
+      "all",
+      14
+     ],
+     [
+      "BoxDecoration",
+      15
+     ],
+     [
+      "circular",
+      17
+     ],
+     [
+      "Center",
+      19
+     ],
+     [
+      "Text",
+      19
+     ],
+     [
+      "Graph",
+      19
+     ]
+    ],
+    "tops": [
+     "PrecisionGraph",
+     "build"
+    ],
+    "caps": [],
+    "loc": 26,
+    "todos": [],
+    "entry": false,
+    "pkg": ""
+   }
+  },
+  "test/widget_test.dart": {
+   "m": 1789756728,
+   "s": 175,
+   "lang": "dart",
+   "rec": {
+    "id": "test.widget_test",
+    "rel": "test/widget_test.dart",
+    "lang": "dart",
+    "imports_raw": [
+     "package:flutter_test/flutter_test.dart",
+     "package:openeval/app.dart"
+    ],
+    "externals": [],
+    "defs": [
+     {
+      "n": "main",
+      "k": "func",
+      "l": 3
+     },
+     {
+      "n": "test",
+      "k": "func",
+      "l": 5
+     }
+    ],
+    "calls": [
+     [
+      "expect",
+      6
+     ],
+     [
+      "App",
+      6
+     ]
+    ],
+    "tops": [
+     "main",
+     "test"
+    ],
+    "caps": [],
+    "loc": 9,
+    "todos": [],
+    "entry": true,
+    "pkg": ""
+   }
+  }
+ },
+ "meta": {
+  "root": "/home/tiagorabelo/openeval",
+  "files": 59,
+  "edges": 62,
+  "call_edges": 52,
+  "files_reused": 58,
+  "git_changed": 6,
+  "langs": [
+   "dart",
+   "java",
+   "kotlin"
+  ],
+  "supported": ".py, .c, .h, .cpp, .hpp, .cc, .cxx, .dart, .rs, .js, .jsx, .ts, .tsx, .java, .go, .cs, .kt",
+  "fallback": false,
+  "generic_truncated": false,
+  "generated_in_s": 0.51,
+  "full_rescan": false,
+  "out": "/home/tiagorabelo/openeval/.astos",
+  "scanned_at": "2026-12-15T12:54:46+00:00"
+ }
+}
