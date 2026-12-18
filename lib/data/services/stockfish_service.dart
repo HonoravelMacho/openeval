@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:flutter/foundation.dart';
-import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
+import 'package:stockfish_chess_engine/stockfish_chess_engine.dart' as sf;
 
 class StockfishService {
   static StockfishService? _instance;
@@ -9,28 +8,26 @@ class StockfishService {
 
   StockfishService._();
 
-  static const MethodChannel _channel = MethodChannel('stockfish_engine');
-
+  sf.Stockfish? _stockfish;
   bool _isInitialized = false;
   final StreamController<Map<String, dynamic>> _analysisStream =
       StreamController.broadcast();
 
   Stream<Map<String, dynamic>> get analysisStream => _analysisStream.stream;
+  Stream<Map<String, dynamic>> get analysisResults => _analysisStream.stream;
 
   Future<void> initialize() async {
-    if (_isInitialized) return;
+    if (_isInitialized && _stockfish != null) return;
     try {
-      final dir = await getApplicationDocumentsDirectory();
-      final result = await _channel.invokeMethod<String>('initialize', {
-        'appDir': dir.path,
-      });
-      if (result != null && result.startsWith('error')) {
-        debugPrint('Stockfish init returned error: $result');
-        return;
-      }
+      _stockfish = sf.Stockfish();
       _isInitialized = true;
+
+      _stockfish?.stdout.listen((line) {
+        _handleEngineOutput(line);
+      });
     } catch (e) {
-      debugPrint('Stockfish init failed: $e');
+      debugPrint('Stockfish initialization failed: $e');
+      _isInitialized = false;
     }
   }
 
@@ -40,49 +37,112 @@ class StockfishService {
     bool infinite = false,
     String? skill,
   }) async {
-    if (!_isInitialized) await initialize();
-    await _channel.invokeMethod('configure', {
-      'elo': elo,
-      'depth': depth,
-      'infinite': infinite,
-      'skill': skill,
-    });
+    if (!_isInitialized || _stockfish == null) await initialize();
+    _stockfish?.stdin = 'ucinewgame';
+    if (elo != null) {
+      _stockfish?.stdin = 'setoption name UCI_LimitStrength value true';
+      _stockfish?.stdin = 'setoption name UCI_Elo value $elo';
+    }
+    _stockfish?.stdin = 'isready';
   }
 
   Future<void> setPosition(String fen, {List<String>? moves}) async {
-    if (!_isInitialized) await initialize();
-    await _channel.invokeMethod('position', {
-      'fen': fen,
-      'moves': moves ?? [],
-    });
+    if (!_isInitialized || _stockfish == null) await initialize();
+    final movesStr = moves != null && moves.isNotEmpty ? ' moves ${moves.join(" ")}' : '';
+    if (fen == 'startpos' || fen.isEmpty) {
+      _stockfish?.stdin = 'position startpos$movesStr';
+    } else {
+      _stockfish?.stdin = 'position fen $fen$movesStr';
+    }
   }
 
   void startAnalysis(String fen, {int depth = 25, bool infinite = false}) {
-    if (!_isInitialized) initialize();
+    if (!_isInitialized || _stockfish == null) {
+      initialize().then((_) {
+        startAnalysis(fen, depth: depth, infinite: infinite);
+      });
+      return;
+    }
     setPosition(fen);
-    _channel.invokeMethod('go', {
-      'depth': depth,
-      'infinite': infinite,
-    });
+    final cmd = infinite ? 'go infinite' : 'go depth $depth';
+    _stockfish?.stdin = cmd;
   }
 
-  Stream<Map<String, dynamic>> get analysisResults => _analysisStream.stream;
-
   Future<String> getBestMove(String fen, {int depth = 25}) async {
-    if (!_isInitialized) await initialize();
+    if (!_isInitialized || _stockfish == null) await initialize();
     await setPosition(fen);
-    final result = await _channel.invokeMethod<String>('getBestMove', {
-      'depth': depth,
+
+    final completer = Completer<String>();
+    String bestMove = 'e2e4';
+
+    late StreamSubscription sub;
+    sub = _stockfish!.stdout.listen((line) {
+      if (line.startsWith('bestmove')) {
+        final parts = line.split(' ');
+        if (parts.length >= 2) {
+          bestMove = parts[1];
+        }
+        if (!completer.isCompleted) {
+          completer.complete(bestMove);
+        }
+        sub.cancel();
+      }
     });
-    return result ?? 'e2e4';
+
+    _stockfish?.stdin = 'go depth $depth';
+
+    return completer.future.timeout(
+      const Duration(seconds: 10),
+      onTimeout: () {
+        sub.cancel();
+        return bestMove;
+      },
+    );
   }
 
   Future<void> stop() async {
-    await _channel.invokeMethod('stop');
+    _stockfish?.stdin = 'stop';
   }
 
   Future<void> dispose() async {
-    await _channel.invokeMethod('stop');
+    _stockfish?.stdin = 'quit';
     _isInitialized = false;
+  }
+
+  void _handleEngineOutput(String line) {
+    if (line.startsWith('info')) {
+      final parsed = _parseInfoLine(line);
+      if (parsed.isNotEmpty) {
+        _analysisStream.add(parsed);
+      }
+    } else if (line.startsWith('bestmove')) {
+      final parts = line.split(' ');
+      if (parts.length >= 2) {
+        _analysisStream.add({'type': 'bestmove', 'move': parts[1]});
+      }
+    }
+  }
+
+  Map<String, dynamic> _parseInfoLine(String line) {
+    final result = <String, dynamic>{};
+    final parts = line.split(RegExp(r'\s+'));
+    for (int i = 0; i < parts.length - 1; i++) {
+      if (parts[i] == 'depth') {
+        result['depth'] = int.tryParse(parts[i + 1]) ?? 0;
+      } else if (parts[i] == 'score') {
+        if (i + 2 < parts.length) {
+          result['scoreType'] = parts[i + 1];
+          result['score'] = int.tryParse(parts[i + 2]) ?? 0;
+        }
+      } else if (parts[i] == 'currmove') {
+        result['currmove'] = parts[i + 1];
+      } else if (parts[i] == 'time') {
+        result['time'] = int.tryParse(parts[i + 1]) ?? 0;
+      } else if (parts[i] == 'pv') {
+        result['pv'] = parts.sublist(i + 1).join(' ');
+        break;
+      }
+    }
+    return result;
   }
 }

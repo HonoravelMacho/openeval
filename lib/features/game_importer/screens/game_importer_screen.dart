@@ -10,19 +10,19 @@ class GameImporterScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final controller = context.watch<GameImporterController>();
     return Scaffold(
-      appBar: AppBar(title: const Text('Import & Analyze Game')),
+      appBar: AppBar(title: const Text('Chess.com Game Importer & Analyzer')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(24.0),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             const Text(
-              'Chess.com Game Analyzer',
+              'Online Import & Offline Analysis',
               style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             const Text(
-              'Paste a Chess.com game URL and choose analysis depth for full Chess.com-style statistics.',
+              'Paste a Chess.com game URL to import online for free, then analyze offline locally at your chosen Stockfish depth with Chess.com-style feedback.',
               style: TextStyle(color: Colors.grey),
             ),
             const SizedBox(height: 24),
@@ -35,9 +35,18 @@ class GameImporterScreen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
             Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                const Text('Analysis Depth: ', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                Text('${controller.depth}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.blue)),
+                const Text('Stockfish Analysis Depth:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+                  decoration: BoxDecoration(
+                    color: Colors.blue.shade50,
+                    borderRadius: BorderRadius.circular(12),
+                    border: Border.all(color: Colors.blue),
+                  ),
+                  child: Text('Depth ${controller.depth}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.blue)),
+                ),
               ],
             ),
             Slider(
@@ -46,13 +55,38 @@ class GameImporterScreen extends StatelessWidget {
               max: 40,
               divisions: 25,
               label: '${controller.depth}',
-              onChanged: (val) => controller.setDepth(val.toInt()),
+              onChanged: controller.isLoading ? null : (val) => controller.setDepth(val.toInt()),
             ),
             if (controller.isLoading) ...[
               const SizedBox(height: 24),
-              const Center(child: CircularProgressIndicator()),
-              const SizedBox(height: 12),
-              Center(child: Text(controller.status, style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.w500))),
+              Card(
+                elevation: 2,
+                child: Padding(
+                  padding: const EdgeInsets.all(20.0),
+                  child: Column(
+                    children: [
+                      LinearProgressIndicator(
+                        value: controller.loadingProgress,
+                        minHeight: 12,
+                        backgroundColor: Colors.grey.shade200,
+                        color: Colors.blue,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      const SizedBox(height: 16),
+                      Text(
+                        controller.status,
+                        textAlign: TextAlign.center,
+                        style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.w600, fontSize: 15),
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        'Calculating depth ${controller.depth} offline...',
+                        style: const TextStyle(color: Colors.grey, fontSize: 12),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
             ],
             const SizedBox(height: 16),
             if (controller.game != null && !controller.isLoading)
@@ -67,7 +101,13 @@ class GameImporterScreen extends StatelessWidget {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         children: [
-                          Text(controller.game!.event ?? 'Chess Match', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18)),
+                          Expanded(
+                            child: Text(
+                              controller.game!.event ?? 'Chess Match',
+                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 18),
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
                           Chip(
                             label: Text(controller.game!.result ?? '*'),
                             backgroundColor: Colors.green.shade100,
@@ -97,7 +137,13 @@ class GameImporterScreen extends StatelessWidget {
                       ),
                       if (controller.analysisStats != null) ...[
                         const Divider(height: 24),
-                        const Text('📊 Chess.com-Style Game Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            const Text('📊 Chess.com-Style Game Report', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                            Text('Depth: ${controller.analysisStats!['depth']}', style: const TextStyle(color: Colors.blue, fontWeight: FontWeight.bold)),
+                          ],
+                        ),
                         const SizedBox(height: 12),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -122,13 +168,14 @@ class GameImporterScreen extends StatelessWidget {
                           backgroundColor: Colors.grey.shade200,
                           color: Colors.green,
                           minHeight: 10,
+                          borderRadius: BorderRadius.circular(5),
                         ),
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 6),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
                           children: [
-                            Text('White Accuracy: ${controller.analysisStats!['accuracyWhite']}%'),
-                            Text('Black Accuracy: ${controller.analysisStats!['accuracyBlack']}%'),
+                            Text('White Accuracy: ${controller.analysisStats!['accuracyWhite']}%', style: const TextStyle(fontWeight: FontWeight.w500)),
+                            Text('Black Accuracy: ${controller.analysisStats!['accuracyBlack']}%', style: const TextStyle(fontWeight: FontWeight.w500)),
                           ],
                         ),
                       ],
