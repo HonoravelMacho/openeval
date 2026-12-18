@@ -38,11 +38,25 @@ class StockfishService {
     String? skill,
   }) async {
     if (!_isInitialized || _stockfish == null) await initialize();
+    
+    _stockfish?.stdin = 'uci';
     _stockfish?.stdin = 'ucinewgame';
+    
     if (elo != null) {
+      // Clamp elo to standard Stockfish UCI_Elo range (1350 to 2850)
+      final clampedElo = elo.clamp(1350, 2850);
+      // Calculate corresponding Stockfish skill level (0 to 20)
+      final skillLevel = ((clampedElo - 1350) / (2850 - 1350) * 20).round().clamp(0, 20);
+
       _stockfish?.stdin = 'setoption name UCI_LimitStrength value true';
-      _stockfish?.stdin = 'setoption name UCI_Elo value $elo';
+      _stockfish?.stdin = 'setoption name UCI_Elo value $clampedElo';
+      _stockfish?.stdin = 'setoption name Skill Level value $skillLevel';
+      debugPrint('Stockfish configured with Elo: $clampedElo, Skill Level: $skillLevel');
+    } else {
+      _stockfish?.stdin = 'setoption name UCI_LimitStrength value false';
+      _stockfish?.stdin = 'setoption name Skill Level value 20';
     }
+    
     _stockfish?.stdin = 'isready';
   }
 
@@ -92,7 +106,7 @@ class StockfishService {
     _stockfish?.stdin = 'go depth $depth';
 
     return completer.future.timeout(
-      const Duration(seconds: 10),
+      const Duration(seconds: 12),
       onTimeout: () {
         sub.cancel();
         return bestMove;
