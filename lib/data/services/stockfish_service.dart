@@ -10,11 +10,13 @@ class StockfishService {
 
   sf.Stockfish? _stockfish;
   bool _isInitialized = false;
-  final StreamController<Map<String, dynamic>> _analysisStream =
-      StreamController.broadcast();
+  
+  final StreamController<String> _stdoutController = StreamController<String>.broadcast();
+  final StreamController<Map<String, dynamic>> _analysisStream = StreamController<Map<String, dynamic>>.broadcast();
 
   Stream<Map<String, dynamic>> get analysisStream => _analysisStream.stream;
   Stream<Map<String, dynamic>> get analysisResults => _analysisStream.stream;
+  Stream<String> get stdoutStream => _stdoutController.stream;
 
   Future<void> initialize() async {
     if (_isInitialized && _stockfish != null) return;
@@ -23,7 +25,10 @@ class StockfishService {
       _isInitialized = true;
 
       _stockfish?.stdout.listen((line) {
+        _stdoutController.add(line);
         _handleEngineOutput(line);
+      }, onError: (e) {
+        debugPrint('Stockfish stdout error: $e');
       });
     } catch (e) {
       debugPrint('Stockfish initialization failed: $e');
@@ -39,13 +44,10 @@ class StockfishService {
   }) async {
     if (!_isInitialized || _stockfish == null) await initialize();
     
-    _stockfish?.stdin = 'uci';
     _stockfish?.stdin = 'ucinewgame';
     
     if (elo != null) {
-      // Clamp elo to standard Stockfish UCI_Elo range (1350 to 2850)
       final clampedElo = elo.clamp(1350, 2850);
-      // Calculate corresponding Stockfish skill level (0 to 20)
       final skillLevel = ((clampedElo - 1350) / (2850 - 1350) * 20).round().clamp(0, 20);
 
       _stockfish?.stdin = 'setoption name UCI_LimitStrength value true';
@@ -89,8 +91,8 @@ class StockfishService {
     final completer = Completer<String>();
     String bestMove = 'e2e4';
 
-    late StreamSubscription sub;
-    sub = _stockfish!.stdout.listen((line) {
+    late StreamSubscription<String> sub;
+    sub = stdoutStream.listen((line) {
       if (line.startsWith('bestmove')) {
         final parts = line.split(' ');
         if (parts.length >= 2) {
@@ -106,10 +108,11 @@ class StockfishService {
     _stockfish?.stdin = 'go depth $depth';
 
     return completer.future.timeout(
-      const Duration(seconds: 12),
+      const Duration(seconds: 15),
       onTimeout: () {
         sub.cancel();
-        return bestMove;
+        // Fallback valid default move if timeout occurs
+        return bestMove.isNotEmpty ? bestMove : 'e2e4';
       },
     );
   }
